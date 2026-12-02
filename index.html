@@ -5510,5 +5510,67 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 
+
+<script id="fix-comm-items">
+(function() {
+  function getPhoneRaw() {
+    try {
+      if (typeof _PC !== 'undefined' && _PC) return atob(_PC).replace(/\D/g, '');
+      if (typeof _PW !== 'undefined' && _PW) return atob(_PW).replace(/\D/g, '');
+    } catch(e) {}
+    return '79510500446';
+  }
+  function getWaRaw() {
+    try {
+      if (typeof _PW !== 'undefined' && _PW) return atob(_PW).replace(/\D/g, '');
+    } catch(e) {}
+    return '79510500446';
+  }
+  function syncCommLinks() {
+    var telNum = getPhoneRaw();
+    var waNum = getWaRaw();
+    document.querySelectorAll('[data-phtel], #commCallBtn').forEach(function(a) {
+      a.setAttribute('href', 'tel:+' + telNum);
+    });
+    document.querySelectorAll('[data-phwa], #commWaBtn').forEach(function(a) {
+      a.setAttribute('href', 'https://wa.me/' + waNum);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    });
+  }
+  syncCommLinks();
+  document.addEventListener('DOMContentLoaded', syncCommLinks);
+
+  document.addEventListener('click', function(e) {
+    syncCommLinks();
+    var leadBtn = e.target.closest('#commLeadBtn');
+    if (leadBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var carTitle = (window._commCtx && window._commCtx.car) || '';
+      if (typeof closeCommMenu === 'function') closeCommMenu();
+      if (typeof hqOpen === 'function') hqOpen(carTitle);
+      return;
+    }
+    var callLink = e.target.closest('#commCallBtn, [data-phtel]');
+    if (callLink && callLink.closest('#commSheetOv')) {
+      var telHref = 'tel:+' + getPhoneRaw();
+      callLink.setAttribute('href', telHref);
+      if (typeof closeCommMenu === 'function') setTimeout(closeCommMenu, 150);
+      return;
+    }
+    var waLink = e.target.closest('#commWaBtn, [data-phwa], a[href*="wa.me"], a[href*="whatsapp"]');
+    if (waLink) {
+      e.preventDefault();
+      e.stopPropagation();
+      var waHref = 'https://wa.me/' + getWaRaw();
+      if (typeof closeCommMenu === 'function') closeCommMenu();
+      window.open(waHref, '_blank', 'noopener');
+      return;
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
