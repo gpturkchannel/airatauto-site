@@ -1229,6 +1229,110 @@ footer{padding:28px 80px;background:var(--s1);border-top:1px solid var(--b1);dis
   transition: transform .16s ease, opacity .16s ease;
 }
 .tc-mgr-btn:hover { opacity: .92; transform: translateY(-1px); }
+
+/* FULL_UX_AND_MOTION_FIX */
+/* 1. Таможенный калькулятор: явный тёмный фон для select и option */
+#tcAge, .tc-select {
+  background-color: #1B1C25 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+}
+#tcAge option, .tc-select option {
+  background-color: #14151b !important;
+  color: #ffffff !important;
+}
+
+/* 2. Лечение зависания скролла на iOS/Android в модалках */
+.ov {
+  touch-action: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  transition: opacity .28s cubic-bezier(.22, 1, .36, 1) !important;
+}
+.modal, .ncm-panel, .cmp-panel, .hq-box, .qz {
+  transform: translateY(18px) scale(.97);
+  opacity: 0;
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1), opacity .28s ease !important;
+}
+.ov.open .modal, .ov.open .ncm-panel, .ov.open .cmp-panel,
+.hq-ov.open .hq-box, .qz-ov.open .qz {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.m-info, .ncm-body, .cmp-body, .fav-body {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+}
+
+/* 3. Компактная высота фото в карточке авто на мобильных + аккуратная упаковка */
+@media(max-width:768px) {
+  .m-gal {
+    height: min(35vh, 250px) !important;
+    min-height: 190px !important;
+    max-height: 250px !important;
+  }
+  .ncm-carousel, .ncm-photo, .ncm-no-photo {
+    height: min(35vh, 250px) !important;
+    min-height: 190px !important;
+    max-height: 250px !important;
+    aspect-ratio: auto !important;
+  }
+  .m-info { padding: 12px 14px 86px !important; }
+  .ncm-body { padding: 12px 14px 86px !important; }
+  .m-name, .ncm-title { font-size: 17px !important; margin-bottom: 10px !important; }
+  .m-qspecs { gap: 5px !important; margin-bottom: 10px !important; }
+  .m-qs { padding: 6px 4px !important; min-height: 44px !important; border-radius: 8px !important; }
+  .ncm-price-tag { padding: 10px 14px !important; margin-bottom: 10px !important; }
+  .ncm-pt-val { font-size: 22px !important; }
+}
+
+/* 4. Убираем дублирующую красную кнопку и вкладку расчёта внутри модалки, оставляем чёткую панель действий */
+.calc-cta, .m-tab-calc { display: none !important; }
+.m-sticky {
+  position: sticky !important; bottom: 0 !important; z-index: 25 !important;
+  display: flex !important; gap: 8px !important;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  background: rgba(13, 14, 20, .96) !important;
+  border-top: 1px solid rgba(255,255,255,.1) !important;
+}
+@media(min-width:769px) {
+  .modal .m-sticky {
+    grid-column: 2;
+    padding: 12px 24px !important;
+  }
+}
+.m-sticky .ms-lead {
+  flex: 1.4 !important; background: var(--red) !important; color: #fff !important;
+  font-size: 14.5px !important; font-weight: 800 !important; border-radius: 11px !important;
+  box-shadow: 0 4px 16px rgba(214,31,44,.32);
+}
+.m-sticky .ms-comm {
+  flex: 1 !important; background: var(--s2) !important; color: #fff !important;
+  border: 1px solid rgba(255,255,255,.16) !important; font-size: 14px !important;
+  font-weight: 700 !important; border-radius: 11px !important;
+}
+
+/* 5. Анимация избранного, сравнения и выпадающего попапа в Hero */
+.contact-popup {
+  transition: opacity .24s cubic-bezier(.22, 1, .36, 1), transform .24s cubic-bezier(.22, 1, .36, 1) !important;
+}
+@keyframes popBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  75% { transform: scale(.92); }
+  100% { transform: scale(1); }
+}
+.fav-btn, .cmp-card-btn {
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease !important;
+}
+.fav-btn:active, .cmp-card-btn:active { transform: scale(.88); }
+.fav-btn.pop-anim, .cmp-card-btn.pop-anim { animation: popBounce .38s cubic-bezier(.22, 1, .36, 1); }
+.cmp-rm-btn {
+  display: inline-block; margin-top: 6px; padding: 3px 8px; border-radius: 6px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  color: var(--t3); font-size: 11px; cursor: pointer;
+}
+.cmp-rm-btn:hover { color: #fff; border-color: rgba(214,31,44,.5); background: rgba(214,31,44,.15); }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -1296,7 +1400,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
       <span id="navFavCount" style="position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 3px">0</span>
     </button>
     <button class="nav-icon" id="navCmpBtn" onclick="openDirectCompare()" title="Сравнение" style="position:relative;display:none">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
       <span id="navCmpCount" style="position:absolute;top:-5px;right:-5px;background:var(--gold);color:#000;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 3px">0</span>
     </button>
     <button class="nav-burger" id="navBurger" aria-label="Меню">
@@ -1553,9 +1657,8 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
       </div>
     </div>
     <div class="m-sticky">
-      <button class="ms-lead" onclick="_goCalc('ncm')">Оставить заявку</button>
-      <a class="ms-ic ms-tg" href="#" onclick="var a=document.getElementById('ncmTgBtn');if(a&&a.href&&a.getAttribute('href')!=='#'){a.click()}else{_airatEvent('tg');window.open('https://t.me/airatauto','_blank')};return false" aria-label="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
-      <a class="ms-ic ms-wa" href="#" onclick="var a=document.getElementById('ncmWaBtn');if(a){a.click()};return false" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.822.473 3.53 1.299 5.016L2 22l5.099-1.278A9.946 9.946 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2z"/></svg></a>
+      <button type="button" class="ms-lead" onclick="openCarLead('new')">Оставить заявку</button>
+      <button type="button" class="ms-comm" onclick="openCarComm('new')">Связаться ▾</button>
     </div>
   </div>
 </div>
@@ -2053,9 +2156,8 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 
     </div>
     <div class="m-sticky">
-      <button class="ms-lead" onclick="_goCalc('m')">Оставить заявку</button>
-      <a class="ms-ic ms-tg" href="#" onclick="var a=document.getElementById('mTg');if(a&&a.href&&a.getAttribute('href')!=='#'){a.click()}else{_airatEvent('tg');window.open('https://t.me/airatauto','_blank')};return false" aria-label="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
-      <a class="ms-ic ms-wa" href="#" onclick="var a=document.getElementById('mWa');if(a){a.click()};return false" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.822.473 3.53 1.299 5.016L2 22l5.099-1.278A9.946 9.946 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2z"/></svg></a>
+      <button type="button" class="ms-lead" onclick="openCarLead('bu')">Оставить заявку</button>
+      <button type="button" class="ms-comm" onclick="openCarComm('bu')">Связаться ▾</button>
     </div>
     <button class="m-close" id="mClose">&#10005;</button>
     <button class="fav-btn" id="mFavBtn" onclick="_mFavToggle()" title="В избранное" style="position:absolute;top:12px;right:56px;z-index:10">♡</button>
@@ -3174,7 +3276,7 @@ function openDirectCompare() {
         ? '<img class="cmp-car-img" src="' + proxyImg(c.photo, 300) + '" referrerpolicy="no-referrer" loading="lazy">'
         : '<div style="width:100%;height:80px;background:var(--s3);border-radius:8px;margin-bottom:6px"></div>';
     }],
-    ['Авто', function(c) { return '<div class="cmp-car-name">' + c.brand + ' ' + c.model + '</div>' + (c.complect ? '<div style="font-size:10px;color:var(--t3)">' + c.complect + '</div>' : ''); }],
+    ['Авто', function(c) { return '<div class="cmp-car-name">' + c.brand + ' ' + c.model + '</div>' + (c.complect ? '<div style="font-size:10px;color:var(--t3)">' + c.complect + '</div>' : '') + '<button type="button" class="cmp-rm-btn" onclick="removeFromCompare('' + c.id + '')">Убрать ×</button>'; }],
     ['Цена', function(c) { return '<div class="cmp-car-price">' + (c.price > 0 ? fmtRubNew(c.price) : '-') + '</div>'; }, 'price', false],
     ['Год', function(c) { return c.year || '-'; }, 'year', true],
     ['Пробег', function(c) { return c.km ? fmtKm(c.km) : c.type === 'new' ? 'Новый' : '-'; }, 'km', false],
@@ -3239,54 +3341,117 @@ document.querySelector('.m-tabs').addEventListener('click', e => {
 // ── v9.15: заявка уходит на наш сервер (там бот уведомляет менеджеров), с кодом партнёра, если человек пришёл от партнёра
 function _tgContact(data) {
   var r = _airatRef();
-  return fetch(AIRAT_API + '/api/site_lead', {
+  var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  var tid = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  var opts = {
     method: 'POST',
     headers: {'Content-Type': 'text/plain;charset=UTF-8'},
     body: JSON.stringify({p: r.p || '', v: r.v || 0, name: data.name || '', phone: data.phone || '',
                            car: data.car || '', message: (data.message || '') + (typeof _utmTail === 'function' ? _utmTail() : ''), link: data.link || ''})
-  }).then(function(res) { return res.json(); }).then(function(d) {
-    if (!d || !d.ok) throw new Error((d && d.error) || 'send failed');
-    return d;
+  };
+  if (ctrl) opts.signal = ctrl.signal;
+  return fetch(AIRAT_API + '/api/site_lead', opts).then(function(res) {
+    if (tid) clearTimeout(tid);
+    if (!res.ok) throw new Error('http ' + res.status);
+    return res.text().then(function(txt) {
+      if (!txt) return {ok: true};
+      try {
+        var d = JSON.parse(txt);
+        if (d && d.ok === false) throw new Error(d.error || 'send failed');
+        return d || {ok: true};
+      } catch(e) {
+        if (e.message && e.message !== 'Unexpected end of JSON input' && e.name !== 'SyntaxError') throw e;
+        return {ok: true};
+      }
+    });
+  }).catch(function(err) {
+    if (tid) clearTimeout(tid);
+    throw err;
   });
 }
 
-// ── Клиентский rate limit, не чаще 1 заявки в 30 сек ───────────────────────
+// ── Валидация и маска телефона ──────────────────────────────────────────────
+function _validPhone(p) {
+  var d = (p || '').replace(/\D/g, '');
+  return d.length >= 10 && d.length <= 15;
+}
+function _formatRuPhone(val) {
+  var d = (val || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d[0] === '8') d = '7' + d.slice(1);
+  else if (d[0] === '9') d = '7' + d;
+  if (d[0] !== '7') return '+' + d.slice(0, 15);
+  d = d.slice(0, 11);
+  var out = '+7';
+  if (d.length > 1) out += ' (' + d.slice(1, 4);
+  if (d.length >= 4) out += ') ' + d.slice(4, 7);
+  if (d.length >= 7) out += '-' + d.slice(7, 9);
+  if (d.length >= 9) out += '-' + d.slice(9, 11);
+  return out;
+}
+(function() {
+  document.addEventListener('input', function(e) {
+    var el = e.target;
+    if (el && el.tagName === 'INPUT' && el.type === 'tel') {
+      var formatted = _formatRuPhone(el.value);
+      if (el.value !== formatted) el.value = formatted;
+    }
+  }, true);
+  document.addEventListener('focusin', function(e) {
+    var el = e.target;
+    if (el && el.tagName === 'INPUT' && el.type === 'tel' && !el.value) {
+      el.value = '+7 (';
+    }
+  }, true);
+  document.addEventListener('focusout', function(e) {
+    var el = e.target;
+    if (el && el.tagName === 'INPUT' && el.type === 'tel' && el.value === '+7 (') {
+      el.value = '';
+    }
+  }, true);
+})();
+
+// ── Клиентский rate limit (ставится ТОЛЬКО после успешной валидации) ────────
 var _lastFormSubmit = 0;
 function _checkFormRateLimit() {
   var now = Date.now();
-  if (now - _lastFormSubmit < 30000) {
-    alert('Пожалуйста, подождите перед повторной отправкой.');
+  if (now - _lastFormSubmit < 15000) {
+    alert('Заявка уже отправляется или только что отправлена. Подождите 15 секунд.');
     return false;
   }
-  _lastFormSubmit = now;
   return true;
+}
+function _markFormSubmitted() {
+  _lastFormSubmit = Date.now();
 }
 
 function sendMForm(btn) {
-  if (!_checkFormRateLimit()) return;
   var name  = (document.getElementById('mFName')?.value||'').trim();
   var phone = (document.getElementById('mFPhone')?.value||'').trim();
   var city  = (document.getElementById('mFCity')?.value||'').trim();
   var msg   = (document.getElementById('mFMsg')?.value||'').trim();
-  // Honeypot: если заполнено, это бот
   var hp = (document.getElementById('mFWebsite')?.value||'').trim();
   if (hp) return;
-  if (!name || !phone) { alert('Заполните имя и номер телефона'); return; }
+  if (!name) { alert('Укажите ваше имя'); return; }
+  if (!_validPhone(phone)) { alert('Введите корректный номер телефона'); return; }
   var consentEl = document.querySelector('#mForm .consent-cb');
   if (consentEl && !consentEl.checked) { alert('Необходимо согласие на обработку персональных данных'); return; }
+  if (!_checkFormRateLimit()) return;
+  _markFormSubmitted();
   var c = _modalCar || {};
   var carInfo = [c.brand, c.model, c.year ? c.year + ' г.' : '', c.engine_cc ? (c.engine_cc/1000).toFixed(1)+'л' : ''].filter(Boolean).join(' ');
   var carLink = c.url || '';
   var fullMsg = (city ? 'Город: ' + city : '') + (msg ? (city ? ' · ' : '') + msg : '');
   btn.textContent = 'Отправляем...';
   btn.disabled = true;
-  _tgContact({name: name, phone: phone, car: carInfo, message: fullMsg, link: carLink, ref: getRef()}).then(d => {
+  _tgContact({name: name, phone: phone, car: carInfo, message: fullMsg, link: carLink, ref: getRef()}).then(function() {
     var mf = document.getElementById('mForm');
-    if (mf) mf.innerHTML = '<div style="text-align:center;padding:20px 0"><div style="font-size:32px;margin-bottom:10px">✓</div><div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:6px">Заявка отправлена!</div><div style="font-size:12px;color:var(--t3)">Мы перезвоним вам в ближайшее время</div></div>';
-  }).catch(() => {
+    if (mf) mf.innerHTML = '<div style="text-align:center;padding:20px 0"><div style="font-size:32px;margin-bottom:10px;color:#4ade80">✓</div><div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:6px">Заявка отправлена!</div><div style="font-size:12px;color:var(--t3)">Мы перезвоним вам в ближайшее время</div></div>';
+  }).catch(function() {
+    _lastFormSubmit = 0;
     btn.textContent = 'Перезвоните мне';
     btn.disabled = false;
-    alert('Ошибка отправки. Попробуйте ещё раз.');
+    alert('Не удалось отправить. Позвоните нам напрямую или выберите удобный мессенджер.');
   });
 }
 
@@ -3429,8 +3594,11 @@ function sendForm(btn) {
   const phone= f.querySelector('input[type=tel]').value.trim();
   const msg  = f.querySelector('textarea').value.trim();
   const consent = f.querySelector('.consent-cb');
-  if (!name || !phone) { alert('Заполните имя и номер телефона'); return; }
+  if (!name) { alert('Укажите ваше имя'); return; }
+  if (!_validPhone(phone)) { alert('Введите корректный номер телефона'); return; }
   if (consent && !consent.checked) { alert('Необходимо согласие на обработку персональных данных'); return; }
+  if (!_checkFormRateLimit()) return;
+  _markFormSubmitted();
 
   const origTxt = btn.textContent;
   btn.textContent = 'Отправляем…';
@@ -3440,15 +3608,16 @@ function sendForm(btn) {
   .then(() => {
     f.innerHTML =
       '<div style="text-align:center;padding:32px 0">' +
-      '<div style="font-size:40px;margin-bottom:12px">✓</div>' +
+      '<div style="font-size:40px;margin-bottom:12px;color:#4ade80">✓</div>' +
       '<div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:8px">Заявка принята!</div>' +
       '<div style="font-size:14px;color:rgba(255,255,255,.55)">Свяжемся с вами в ближайшее время</div>' +
       '</div>';
   })
   .catch(() => {
+    _lastFormSubmit = 0;
     btn.textContent = origTxt;
     btn.disabled = false;
-    alert('Ошибка отправки. Позвоните нам напрямую.');
+    alert('Не удалось отправить. Позвоните нам напрямую.');
   });
 }
 
@@ -4375,20 +4544,12 @@ _loadFavs();
 _updateFavFloat();
 
 function scrollLock() {
-  _slScrollY = window.scrollY;
-  document.body.style.position   = 'fixed';
-  document.body.style.top        = `-${_slScrollY}px`;
-  document.body.style.left       = '0';
-  document.body.style.right      = '0';
-  document.body.style.overflow   = 'hidden';
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
 }
 function scrollUnlock() {
-  document.body.style.position   = '';
-  document.body.style.top        = '';
-  document.body.style.left       = '';
-  document.body.style.right      = '';
-  document.body.style.overflow   = '';
-  window.scrollTo({top: _slScrollY, behavior: 'instant'});
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
 }
 
 // ── Свайп назад (iOS / Android) закрывает модал, а не уходит с сайта ─────────
@@ -4408,17 +4569,18 @@ window.addEventListener('popstate', function() {
 
 // ── ФОРМА ЗАПРОСА РАСЧЁТА (в модале нового авто) ──────────────────────────────
 function sendNcmForm(btn) {
-  if (!_checkFormRateLimit()) return;
   var name  = (document.getElementById('ncmFName')?.value||'').trim();
   var phone = (document.getElementById('ncmFPhone')?.value||'').trim();
   var city  = (document.getElementById('ncmFCity')?.value||'').trim();
   var msg   = (document.getElementById('ncmFMsg')?.value||'').trim();
-  // Honeypot: если заполнено, это бот
   var hp = (document.getElementById('ncmFWebsite')?.value||'').trim();
   if (hp) return;
-  if (!name || !phone) { alert('Заполните имя и номер телефона'); return; }
+  if (!name) { alert('Укажите ваше имя'); return; }
+  if (!_validPhone(phone)) { alert('Введите корректный номер телефона'); return; }
   var consentEl = btn.closest('#ncmForm')?.querySelector('.consent-cb') || btn.parentElement?.querySelector('.consent-cb');
   if (consentEl && !consentEl.checked) { alert('Необходимо согласие на обработку персональных данных'); return; }
+  if (!_checkFormRateLimit()) return;
+  _markFormSubmitted();
   var nc = window._ncmCar || {};
   var carInfo = [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
   var carLink = nc.autohome_url || '';
@@ -4438,9 +4600,10 @@ function sendNcmForm(btn) {
     }
   })
   .catch(function() {
+    _lastFormSubmit = 0;
     btn.textContent = origTxt;
     btn.disabled = false;
-    alert('Ошибка отправки. Позвоните нам напрямую.');
+    alert('Не удалось отправить. Позвоните нам напрямую.');
   });
 }
 
@@ -5096,13 +5259,14 @@ function hqOpen(car){
 function hqClose(){document.getElementById('hqOv').classList.remove('open')}
 function hqSend(btn){
   var n=(document.getElementById('hqName').value||'').trim(), p=(document.getElementById('hqPhone').value||'').trim();
-  if(!p){alert('Укажите номер телефона');return}
-  if(!document.getElementById('hqOk').checked){alert('Нужно согласие на обработку данных');return}
-  if(typeof _checkFormRateLimit==='function'&&!_checkFormRateLimit())return;
+  if(!_validPhone(p)){alert('Введите корректный номер телефона');return}
+  if(!document.getElementById('hqOk').checked){alert('Нужно согласие на обработку персональных данных');return}
+  if(!_checkFormRateLimit())return;
+  _markFormSubmitted();
   btn.disabled=true;btn.textContent='Отправляем…';
-  _tgContact({name:n||'Без имени',phone:p,car:_hqCar,message:'Заявка со слайдера на главной'}).then(function(){
-    document.getElementById('hqBody').innerHTML='<div class="hq-ok">Спасибо! Айрат свяжется с вами в ближайшее время.</div>';
-  }).catch(function(){btn.disabled=false;btn.textContent='Узнать цену под ключ';alert('Не удалось отправить, напишите нам в Telegram или WhatsApp')});
+  _tgContact({name:n||'Без имени',phone:p,car:_hqCar,message:'Быстрая заявка с сайта'}).then(function(){
+    document.getElementById('hqBody').innerHTML='<div class="hq-ok"><div style="font-size:36px;color:#4ade80;margin-bottom:8px">✓</div>Спасибо! Айрат свяжется с вами в ближайшее время.</div>';
+  }).catch(function(){_lastFormSubmit=0;btn.disabled=false;btn.textContent='Отправить заявку';alert('Не удалось отправить, позвоните нам напрямую')});
 }
 </script>
 
@@ -5207,6 +5371,65 @@ function openTCCalcComm() {
     car: 'Расчёт таможни (' + priceIn + ' ' + cur + ', ' + cc + ' см³)'
   });
 }
+
+function openCarLead(kind) {
+  var title = '';
+  if (kind === 'bu' && _modalCar) {
+    title = [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
+    closeModal();
+  } else if (kind === 'new' && window._ncmCar) {
+    var nc = window._ncmCar;
+    title = [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
+    closeNewCarModal();
+  }
+  hqOpen(title);
+}
+
+function openCarComm(kind) {
+  var title = '', msg = '';
+  if (kind === 'bu' && _modalCar) {
+    title = [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
+    msg = 'Здравствуйте! Интересует автомобиль: ' + title + '. Подскажите актуальную цену под ключ.';
+  } else if (kind === 'new' && window._ncmCar) {
+    var nc = window._ncmCar;
+    title = [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
+    msg = 'Здравствуйте! Интересует новый автомобиль: ' + title + '. Рассчитайте, пожалуйста, под ключ.';
+  }
+  openCommMenu({
+    title: title || 'Связаться с Айратом',
+    sub: 'Выберите удобный способ связи по этому авто',
+    text: msg,
+    car: title,
+    onLead: function() { openCarLead(kind); }
+  });
+}
+
+function removeFromCompare(id) {
+  _directCmp = _directCmp.filter(function(c) { return String(c.id) !== String(id); });
+  document.querySelectorAll('.cmp-card-btn').forEach(function(btn) {
+    var card = btn.closest('[data-idx],[data-nci]');
+    if (!card) return;
+    var favBtn = card.querySelector('.fav-btn');
+    if (!favBtn) return;
+    var m = (favBtn.getAttribute('onclick')||'').match(/toggleFav\('([^']+)'/);
+    if (m && m[1] === String(id)) btn.classList.remove('on');
+  });
+  _updateCmpFloat();
+  if (_directCmp.length < 2) {
+    closeCmp();
+  } else {
+    openDirectCompare();
+  }
+}
+
+document.addEventListener('click', function(e) {
+  var b = e.target.closest('.fav-btn, .cmp-card-btn');
+  if (b) {
+    b.classList.remove('pop-anim');
+    void b.offsetWidth;
+    b.classList.add('pop-anim');
+  }
+}, true);
 </script>
 </body>
 </html>
