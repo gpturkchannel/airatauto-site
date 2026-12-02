@@ -3276,7 +3276,7 @@ function openDirectCompare() {
         ? '<img class="cmp-car-img" src="' + proxyImg(c.photo, 300) + '" referrerpolicy="no-referrer" loading="lazy">'
         : '<div style="width:100%;height:80px;background:var(--s3);border-radius:8px;margin-bottom:6px"></div>';
     }],
-    ['Авто', function(c) { return '<div class="cmp-car-name">' + c.brand + ' ' + c.model + '</div>' + (c.complect ? '<div style="font-size:10px;color:var(--t3)">' + c.complect + '</div>' : '') + '<button type="button" class="cmp-rm-btn" onclick="removeFromCompare('' + c.id + '')">Убрать ×</button>'; }],
+    ['Авто', function(c) { return '<div class="cmp-car-name">' + c.brand + ' ' + c.model + '</div>' + (c.complect ? '<div style="font-size:10px;color:var(--t3)">' + c.complect + '</div>' : '') + '<button type="button" class="cmp-rm-btn" data-rmid="' + c.id + '" onclick="removeFromCompare(this.dataset.rmid)">Убрать ×</button>'; }],
     ['Цена', function(c) { return '<div class="cmp-car-price">' + (c.price > 0 ? fmtRubNew(c.price) : '-') + '</div>'; }, 'price', false],
     ['Год', function(c) { return c.year || '-'; }, 'year', true],
     ['Пробег', function(c) { return c.km ? fmtKm(c.km) : c.type === 'new' ? 'Новый' : '-'; }, 'km', false],
