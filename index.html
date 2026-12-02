@@ -1119,6 +1119,116 @@ footer{padding:28px 80px;background:var(--s1);border-top:1px solid var(--b1);dis
     box-shadow: 0 6px 22px rgba(214,31,44,.35);
   }
 }
+
+/* STEP1_COMM_SHEET_AND_BURGER_FIX */
+.mob-menu {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 76px 24px calc(32px + env(safe-area-inset-bottom, 16px)) !important;
+}
+.mob-menu a {
+  font-size: 21px !important;
+  padding: 13px 0 !important;
+}
+.mob-menu-foot {
+  margin-top: 20px !important;
+  padding-top: 16px !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+.mob-menu-foot .btn-w, .mob-menu-foot .btn-o {
+  padding: 13px 16px !important;
+  font-size: 15px !important;
+  min-height: 46px !important;
+}
+
+.nav-comm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 13px; border-radius: 10px;
+  background: var(--red); border: none; color: #fff;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(214,31,44,.32);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.nav-comm-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(214,31,44,.45); }
+@media(max-width:768px) {
+  .nav-comm-btn span { display: none; }
+  .nav-comm-btn { width: 38px; height: 38px; padding: 0; border-radius: 10px; }
+}
+
+.comm-ov {
+  position: fixed; inset: 0; z-index: 9500;
+  background: rgba(5, 6, 10, .72);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .28s cubic-bezier(.22, 1, .36, 1);
+}
+.comm-ov.open { opacity: 1; pointer-events: auto; }
+.comm-sheet {
+  width: 100%; max-width: 400px;
+  background: #14161e; border: 1px solid rgba(255,255,255,.11);
+  border-radius: 22px; padding: 22px 20px 20px; position: relative;
+  box-shadow: 0 28px 80px rgba(0,0,0,.75);
+  transform: translateY(24px) scale(.96); opacity: 0;
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1), opacity .26s ease;
+}
+.comm-ov.open .comm-sheet { transform: translateY(0) scale(1); opacity: 1; }
+@media(max-width:768px) {
+  .comm-ov { align-items: flex-end; padding: 0; }
+  .comm-sheet {
+    max-width: 100%; border-radius: 24px 24px 0 0; border-bottom: none;
+    padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 12px));
+    transform: translateY(100%); opacity: 1;
+    transition: transform .36s cubic-bezier(.22, 1, .36, 1);
+  }
+  .comm-ov.open .comm-sheet { transform: translateY(0); }
+}
+.comm-drag { display: none; }
+@media(max-width:768px) {
+  .comm-drag {
+    display: block; width: 38px; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,.18); margin: 0 auto 14px;
+  }
+}
+.comm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.comm-title { font-size: 19px; font-weight: 800; color: #fff; line-height: 1.2; }
+.comm-sub { font-size: 12.5px; color: var(--t3); margin-top: 4px; }
+.comm-close {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--s3);
+  border: 1px solid var(--b1); color: var(--t2); font-size: 17px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+}
+.comm-list { display: flex; flex-direction: column; gap: 8px; }
+.comm-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 13px 14px; border-radius: 14px;
+  background: var(--s2); border: 1px solid rgba(255,255,255,.07);
+  color: #fff; text-decoration: none; font-family: inherit; text-align: left; cursor: pointer;
+  transition: transform .16s ease, background .16s ease, border-color .16s ease;
+}
+.comm-item:hover { background: #222430; border-color: rgba(255,255,255,.16); transform: translateY(-1px); }
+.comm-item:active { transform: scale(.985); }
+.comm-item.primary {
+  background: linear-gradient(135deg, rgba(214,31,44,.22), rgba(214,31,44,.1));
+  border-color: rgba(214,31,44,.5);
+}
+.comm-ic {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; font-size: 11px;
+}
+.comm-tx b { display: block; font-size: 14.5px; font-weight: 700; color: #fff; }
+.comm-tx span { display: block; font-size: 11.5px; color: var(--t3); margin-top: 1px; }
+.comm-arr { margin-left: auto; color: var(--t3); font-size: 15px; }
+.tc-mgr-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; margin-top: 14px; padding: 13px 16px; border-radius: 12px;
+  background: var(--red); color: #fff; font-size: 14.5px; font-weight: 800;
+  border: none; cursor: pointer; font-family: inherit;
+  box-shadow: 0 6px 20px rgba(214,31,44,.3);
+  transition: transform .16s ease, opacity .16s ease;
+}
+.tc-mgr-btn:hover { opacity: .92; transform: translateY(-1px); }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -1177,9 +1287,10 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
   </div>
   <div class="nav-right">
     <a href="#" class="nav-phone" data-phtel><span data-phtext></span></a>
-    <a href="https://t.me/airatauto" target="_blank" class="nav-icon">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.94c-.12.55-.47.68-.95.42l-2.62-1.93-1.27 1.22c-.14.14-.26.26-.53.26l.19-2.67 4.9-4.43c.21-.19-.05-.29-.33-.1L7.93 14.89l-2.6-.81c-.57-.18-.58-.57.12-.84l10.1-3.9c.47-.17.88.11.73.84-.14 0-.14 0 0 0-.14 0 .26-.61.36-.39z"/></svg>
-    </a>
+    <button type="button" class="nav-comm-btn" onclick="openCommMenu({title:'Связаться с Айратом',sub:'Выберите удобный способ связи'})" aria-label="Связаться">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Связаться</span>
+    </button>
     <button class="nav-icon nav-fav-btn" id="navFavBtn" onclick="openFavPanel()" title="Избранное" style="position:relative;display:none">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       <span id="navFavCount" style="position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 3px">0</span>
@@ -1617,7 +1728,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
       <div class="sd-title" id="sdTitle"></div>
       <div class="sd-desc" id="sdDesc"></div>
       <div class="sd-cta">
-        <a href="https://t.me/airatauto" target="_blank" class="btn-o">Задать вопрос Айрату</a>
+        <button type="button" class="btn-o" onclick="openCommMenu({title:'Задать вопрос Айрату',sub:'Ответим лично любым удобным способом'})">Задать вопрос Айрату</button>
         <div class="sd-nav">
           <button class="sd-prev" id="sdPrev">&#8592;</button>
           <button class="sd-next" id="sdNext">&#8594;</button>
@@ -4719,9 +4830,7 @@ function runTCCalc() {
     `<div class="tc-row"><span class="tc-row-lbl">Таможенное оформление</span><span class="tc-row-val">${fmtR(CUST_FEE)}</span></div>` +
     `<div class="tc-total"><span class="tc-total-lbl">Итого с утильсбором</span><span class="tc-total-val">${fmtR(total)}</span></div>` +
     `<div class="tc-note">${lgota ? 'До 160 л.с. и 3 000 см³ действует льготный утильсбор для личного пользования. ' : 'Свыше 160 л.с. или 3 000 см³ утильсбор считается по полной шкале. '}Физлицо, личное использование. Брокер и доставка считаются отдельно.</div>` +
-    `<a class="tc-wa-btn" href="${'https://wa.me/'+WA+'?text='+waText}" target="_blank">` +
-    `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.822.473 3.53 1.299 5.016L2 22l5.099-1.278A9.946 9.946 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2zm0 18c-1.74 0-3.36-.474-4.753-1.295l-.34-.202-3.027.759.803-2.958-.22-.352A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>` +
-    `Уточнить у менеджера в WhatsApp</a>`;
+    `<button type="button" class="tc-mgr-btn" onclick="openTCCalcComm()">Уточнить у менеджера</button>`;
 
   res.style.display = 'flex';
   res.style.flexDirection = 'column';
@@ -4994,6 +5103,109 @@ function hqSend(btn){
   _tgContact({name:n||'Без имени',phone:p,car:_hqCar,message:'Заявка со слайдера на главной'}).then(function(){
     document.getElementById('hqBody').innerHTML='<div class="hq-ok">Спасибо! Айрат свяжется с вами в ближайшее время.</div>';
   }).catch(function(){btn.disabled=false;btn.textContent='Узнать цену под ключ';alert('Не удалось отправить, напишите нам в Telegram или WhatsApp')});
+}
+</script>
+
+<!-- Единое анимированное меню связи -->
+<div class="comm-ov" id="commSheetOv" onclick="if(event.target===this)closeCommMenu()">
+  <div class="comm-sheet">
+    <div class="comm-drag"></div>
+    <div class="comm-head">
+      <div>
+        <div class="comm-title" id="commTitle">Связаться с Айратом</div>
+        <div class="comm-sub" id="commSub">Выберите удобный способ связи</div>
+      </div>
+      <button type="button" class="comm-close" onclick="closeCommMenu()" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="comm-list">
+      <button type="button" class="comm-item primary" id="commLeadBtn">
+        <div class="comm-ic" style="background:var(--red);color:#fff">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="comm-tx"><b>Оставить заявку</b><span>Перезвоним и подберём авто</span></div>
+        <span class="comm-arr">→</span>
+      </button>
+      <a href="#" data-phtel class="comm-item" id="commCallBtn" onclick="closeCommMenu()">
+        <div class="comm-ic" style="background:rgba(255,255,255,.1);color:#fff">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="comm-tx"><b>Позвонить</b><span data-phtext>Набрать номер телефона</span></div>
+        <span class="comm-arr">→</span>
+      </a>
+      <a href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" rel="noopener" class="comm-item" id="commMaxBtn" onclick="closeCommMenu()">
+        <div class="comm-ic" style="background:#5b43d6;color:#fff;font-size:10px;font-weight:900">MAX</div>
+        <div class="comm-tx"><b>MAX</b><span>Написать в мессенджер MAX</span></div>
+        <span class="comm-arr">→</span>
+      </a>
+      <a href="https://t.me/airatauto" target="_blank" rel="noopener" class="comm-item" id="commTgBtn" onclick="closeCommMenu()">
+        <div class="comm-ic" style="background:#229ED9;color:#fff">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.94c-.12.55-.47.68-.95.42l-2.62-1.93-1.27 1.22c-.14.14-.26.26-.53.26l.19-2.67 4.9-4.43c.21-.19-.05-.29-.33-.1L7.93 14.89l-2.6-.81c-.57-.18-.58-.57.12-.84l10.1-3.9c.47-.17.88.11.73.84z"/></svg>
+        </div>
+        <div class="comm-tx"><b>Telegram</b><span>Написать напрямую @airatauto</span></div>
+        <span class="comm-arr">→</span>
+      </a>
+      <a href="#" data-phwa target="_blank" rel="noopener" class="comm-item" id="commWaBtn" onclick="closeCommMenu()">
+        <div class="comm-ic" style="background:#25D366;color:#fff">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.822.473 3.53 1.299 5.016L2 22l5.099-1.278A9.946 9.946 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2zm0 18c-1.74 0-3.36-.474-4.753-1.295l-.34-.202-3.027.759.803-2.958-.22-.352A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+        </div>
+        <div class="comm-tx"><b>WhatsApp</b><span>Написать в чат WhatsApp</span></div>
+        <span class="comm-arr">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+function openCommMenu(opts) {
+  opts = opts || {};
+  var ov = document.getElementById('commSheetOv');
+  if (!ov) return;
+  document.getElementById('commTitle').textContent = opts.title || 'Связаться с Айратом';
+  document.getElementById('commSub').textContent = opts.sub || 'Выберите удобный способ связи';
+  var msg = opts.text || '';
+  var enc = encodeURIComponent(msg);
+  var tg = document.getElementById('commTgBtn');
+  var wa = document.getElementById('commWaBtn');
+  if (tg) tg.href = 'https://t.me/' + TG + (msg ? '?text=' + enc : '');
+  if (wa) wa.href = 'https://wa.me/' + WA + (msg ? '?text=' + enc : '');
+  var leadBtn = document.getElementById('commLeadBtn');
+  if (leadBtn) {
+    leadBtn.onclick = function() {
+      closeCommMenu();
+      if (typeof opts.onLead === 'function') {
+        opts.onLead();
+      } else {
+        hqOpen(opts.car || '');
+      }
+    };
+  }
+  ov.classList.add('open');
+}
+function closeCommMenu() {
+  var ov = document.getElementById('commSheetOv');
+  if (ov) ov.classList.remove('open');
+}
+function openTCCalcComm() {
+  var priceIn = document.getElementById('tcPrice').value || '';
+  var cur = (document.getElementById('tcCur') || {}).value || 'CNY';
+  var cc = document.getElementById('tcCC').value || '';
+  var hp = document.getElementById('tcHP').value || '';
+  var ageSel = document.getElementById('tcAge');
+  var ageTxt = ageSel ? ageSel.options[ageSel.selectedIndex].text : '';
+  var totalEl = document.querySelector('#tcResultInner .tc-total-val');
+  var totalTxt = totalEl ? totalEl.textContent : '';
+  var msg = 'Здравствуйте! Сделал расчёт в таможенном калькуляторе на сайте:
+' +
+            'Цена: ' + priceIn + ' ' + cur + ', объём ' + cc + ' см³, ' + hp + ' л.с., возраст: ' + ageTxt +
+            (totalTxt ? '
+Таможня с утильсбором: ' + totalTxt : '') +
+            '
+Подскажите, пожалуйста, итоговую стоимость под ключ.';
+  openCommMenu({
+    title: 'Уточнить у менеджера',
+    sub: 'Передадим параметры вашего расчёта',
+    text: msg,
+    car: 'Расчёт таможни (' + priceIn + ' ' + cur + ', ' + cc + ' см³)'
+  });
 }
 </script>
 </body>
