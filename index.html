@@ -5372,22 +5372,28 @@ function openTCCalcComm() {
   });
 }
 
+</script>
+
+
+
+
+<script>
 function openCarLead(kind) {
   var title = '';
-  if (kind === 'bu' && _modalCar) {
+  if (kind === 'bu' && typeof _modalCar !== 'undefined' && _modalCar) {
     title = [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
-    closeModal();
+    if (typeof closeModal === 'function') closeModal();
   } else if (kind === 'new' && window._ncmCar) {
     var nc = window._ncmCar;
     title = [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
-    closeNewCarModal();
+    if (typeof closeNewCarModal === 'function') closeNewCarModal();
   }
-  hqOpen(title);
+  if (typeof hqOpen === 'function') hqOpen(title);
 }
 
 function openCarComm(kind) {
   var title = '', msg = '';
-  if (kind === 'bu' && _modalCar) {
+  if (kind === 'bu' && typeof _modalCar !== 'undefined' && _modalCar) {
     title = [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
     msg = 'Здравствуйте! Интересует автомобиль: ' + title + '. Подскажите актуальную цену под ключ.';
   } else if (kind === 'new' && window._ncmCar) {
@@ -5395,29 +5401,32 @@ function openCarComm(kind) {
     title = [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
     msg = 'Здравствуйте! Интересует новый автомобиль: ' + title + '. Рассчитайте, пожалуйста, под ключ.';
   }
-  openCommMenu({
-    title: title || 'Связаться с Айратом',
-    sub: 'Выберите удобный способ связи по этому авто',
-    text: msg,
-    car: title,
-    onLead: function() { openCarLead(kind); }
-  });
+  if (typeof openCommMenu === 'function') {
+    openCommMenu({
+      title: title || 'Связаться с Айратом',
+      sub: 'Выберите удобный способ связи по этому авто',
+      text: msg,
+      car: title,
+      onLead: function() { openCarLead(kind); }
+    });
+  }
 }
 
 function removeFromCompare(id) {
+  if (typeof _directCmp === 'undefined') return;
   _directCmp = _directCmp.filter(function(c) { return String(c.id) !== String(id); });
   document.querySelectorAll('.cmp-card-btn').forEach(function(btn) {
     var card = btn.closest('[data-idx],[data-nci]');
     if (!card) return;
     var favBtn = card.querySelector('.fav-btn');
     if (!favBtn) return;
-    var m = (favBtn.getAttribute('onclick')||'').match(/toggleFav\('([^']+)'/);
+    var m = (favBtn.getAttribute('onclick') || '').match(/toggleFav\('([^']+)'/);
     if (m && m[1] === String(id)) btn.classList.remove('on');
   });
-  _updateCmpFloat();
+  if (typeof _updateCmpFloat === 'function') _updateCmpFloat();
   if (_directCmp.length < 2) {
-    closeCmp();
-  } else {
+    if (typeof closeCmp === 'function') closeCmp();
+  } else if (typeof openDirectCompare === 'function') {
     openDirectCompare();
   }
 }
@@ -5431,5 +5440,6 @@ document.addEventListener('click', function(e) {
   }
 }, true);
 </script>
+
 </body>
 </html>
