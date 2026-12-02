@@ -3449,10 +3449,17 @@ function sendMForm(btn) {
     if (mf) mf.innerHTML = '<div style="text-align:center;padding:20px 0"><div style="font-size:32px;margin-bottom:10px;color:#4ade80">✓</div><div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:6px">Заявка отправлена!</div><div style="font-size:12px;color:var(--t3)">Мы перезвоним вам в ближайшее время</div></div>';
   }).catch(function() {
     _lastFormSubmit = 0;
-    btn.textContent = 'Перезвоните мне';
-    btn.disabled = false;
-    alert('Не удалось отправить. Позвоните нам напрямую или выберите удобный мессенджер.');
-  });
+btn.textContent = 'Перезвоните мне';
+btn.disabled = false;
+var errBox = document.getElementById('formSendErr');
+if (!errBox) {
+  errBox = document.createElement('div');
+  errBox.id = 'formSendErr';
+  errBox.style.cssText = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(214,31,44,.16);border:1px solid rgba(214,31,44,.45);color:#fff;font-size:12px;line-height:1.45;text-align:center';
+  btn.parentNode.insertBefore(errBox, btn.nextSibling);
+}
+errBox.innerHTML = 'Связь с сервером временно прервалась, заявка могла не уйти. Позвоните <a href="tel:+79510500446" style="color:#fff;font-weight:700;text-decoration:underline">+7 (951) 050-04-46</a> или напишите в <a href="https://t.me/' + (typeof TG_DIRECT !== 'undefined' ? TG_DIRECT : 'AiratAuto') + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">Telegram</a> / <a href="' + (typeof MAX_URL !== 'undefined' ? MAX_URL : '#') + '" target="_blank" rel="noopener" style="color:#c4b5fd;font-weight:700">MAX</a>.';
+});
 }
 
 // ── Реферальные ссылки ────────────────────────────────────────────────────────
