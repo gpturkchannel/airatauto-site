@@ -5610,5 +5610,57 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 
+
+<script id="fix-car-comm-menu">
+(function() {
+  function getActiveCarTitle() {
+    try {
+      if (typeof _modalCar !== 'undefined' && _modalCar) {
+        return [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
+      }
+      if (window._ncmCar) {
+        var nc = window._ncmCar;
+        return [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
+      }
+    } catch(e) {}
+    var h = document.querySelector('.m-title, .ncm-title, #mTitle');
+    return h ? (h.textContent || '').trim() : '';
+  }
+
+  function showCommSheet(carTitle) {
+    var ov = document.getElementById('commSheetOv');
+    if (!ov) return;
+    window._commCtx = { car: carTitle || '' };
+    var titleEl = document.getElementById('commTitle');
+    var subEl = document.getElementById('commSub');
+    if (titleEl) titleEl.textContent = carTitle ? ('Связаться по ' + carTitle) : 'Связаться с Айратом';
+    if (subEl) subEl.textContent = carTitle ? 'Выберите удобный способ связи по этому авто' : 'Выберите удобный способ связи';
+    ov.style.display = 'flex';
+    ov.style.zIndex = '99996';
+    requestAnimationFrame(function() {
+      ov.classList.add('open');
+    });
+  }
+
+  var origOpenCarComm = window.openCarComm;
+  window.openCarComm = function(kind) {
+    var title = getActiveCarTitle();
+    if (typeof origOpenCarComm === 'function') {
+      try { origOpenCarComm.apply(this, arguments); } catch(e) {}
+    }
+    showCommSheet(title);
+  };
+
+  document.addEventListener('click', function(e) {
+    var commBtn = e.target.closest('.ms-comm, [onclick*="openCarComm"]');
+    if (commBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      showCommSheet(getActiveCarTitle());
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
