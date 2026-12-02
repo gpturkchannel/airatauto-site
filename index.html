@@ -1370,7 +1370,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
   <div class="rate-sep-line"></div>
   <div class="rate-item" id="rVTBWrap">
     <span class="r-ic r-ic-vtb">ВТБ ¥</span><span class="r-code" style="color:#4d9fff;font-weight:700">ВТБ <span style="opacity:.65;font-weight:500">(CNY)</span></span>
-    <span class="r-val" id="rVTB">12.64 ₽</span>
+    <span class="r-val" id="rVTB">12.55 ₽</span>
   </div>
   <span class="rate-upd" id="rateUpd">ЦБ РФ</span>
 </div>
@@ -3628,8 +3628,8 @@ document.querySelectorAll('.rv,.rv2,.rv3,.rv4').forEach(el => obs.observe(el));
 
 // ── CUSTOMS BREAKDOWN, курсы (должны быть до render() из-за TDZ)
 let _CNY_RATE = 12.4195;  // ЦБ (обновляется живым курсом)
-let _VTB_RATE = 12.6395;
-const _VTB_TIME = '2026-12-02T07:20:00.146';  // время курса ВТБ на момент сборки, rates.json применяем, только если он свежее  // ВТБ, реальный курс покупки юаней (выше ЦБ)
+let _VTB_RATE = 12.5525;
+const _VTB_TIME = '2026-12-02T16:50:00.115';  // время курса ВТБ на момент сборки, rates.json применяем, только если он свежее  // ВТБ, реальный курс покупки юаней (выше ЦБ)
 let _USD_RUB  = 80.0;  // 19.11: курс доллара ЦБ (обновляется живым курсом)
 let _EUR_RUB  = 88.2826;   // курс евро (обновляется живым курсом)
 const _DELIV_Y  = 15000;   // доставка до Уссурийска, юани
@@ -5569,6 +5569,44 @@ document.addEventListener('click', function(e) {
       return;
     }
   }, true);
+})();
+</script>
+
+
+<script id="fix-comm-close">
+(function() {
+  function forceCloseComm() {
+    var ov = document.getElementById('commSheetOv');
+    if (ov) {
+      ov.classList.remove('open');
+      ov.style.display = 'none';
+      setTimeout(function() { ov.style.display = ''; }, 50);
+    }
+    if (typeof closeCommMenu === 'function') {
+      try { closeCommMenu(); } catch(e) {}
+    }
+    if (typeof scrollUnlock === 'function') {
+      try { scrollUnlock(); } catch(e) {}
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    var closeBtn = e.target.closest('#commSheetOv .comm-close, .comm-close');
+    if (closeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      forceCloseComm();
+    }
+  }, true);
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var ov = document.getElementById('commSheetOv');
+      if (ov && ov.classList.contains('open')) {
+        forceCloseComm();
+      }
+    }
+  });
 })();
 </script>
 
