@@ -1421,12 +1421,16 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
   <a href="#faq"        onclick="closeMobMenu()">Вопросы</a>
   <a href="#contacts"   onclick="closeMobMenu()">Контакты</a>
   <div class="mob-menu-foot">
-    <a href="#" class="btn-o" style="background:var(--red);color:#fff;border-color:var(--red);justify-content:center;font-size:17px" data-phtel onclick="closeMobMenu()">
+    <a href="#" class="btn-o" style="background:var(--red);color:#fff;border-color:var(--red);justify-content:center" data-phtel onclick="closeMobMenu()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
       <span data-phtext></span>
     </a>
-    <a href="https://t.me/airatauto" target="_blank" class="btn-o" onclick="closeMobMenu()">Написать в Telegram</a>
-    <a href="#" data-phwa target="_blank" class="btn-o" onclick="closeMobMenu()">Написать в WhatsApp</a>
+    <a href="#" class="btn-o" style="justify-content:center" onclick="closeMobMenu();openQuickLead();return false;">Оставить заявку</a>
+    <div class="mm-row">
+      <a href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" rel="noopener" onclick="closeMobMenu()">MAX</a>
+      <a href="https://t.me/airatauto" target="_blank" rel="noopener" onclick="closeMobMenu()">Telegram</a>
+      <a href="#" data-phwa target="_blank" rel="noopener" onclick="closeMobMenu()">WhatsApp</a>
+    </div>
   </div>
 </div>
 
@@ -1465,34 +1469,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           Смотреть каталог
         </a>
-        <div class="contact-popup-wrap" id="heroContactWrap">
-          <button class="btn-o" onclick="toggleContactPopup(event)">Написать Айрату ▾</button>
-          <div class="contact-popup" id="heroContactPopup">
-            <a href="https://t.me/airatauto" target="_blank" class="cpop-item">
-              <div class="cpop-icon" style="background:#229ED9">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.94c-.12.55-.47.68-.95.42l-2.62-1.93-1.27 1.22c-.14.14-.26.26-.53.26l.19-2.67 4.9-4.43c.21-.19-.05-.29-.33-.1L7.93 14.89l-2.6-.81c-.57-.18-.58-.57.12-.84l10.1-3.9c.47-.17.88.11.73.84z"/></svg>
-              </div>
-              Telegram
-            </a>
-            <a class="cpop-item" data-phwa href="#" target="_blank">
-              <div class="cpop-icon" style="background:#25D366">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.822.473 3.53 1.299 5.016L2 22l5.099-1.278A9.946 9.946 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2zm0 18c-1.74 0-3.36-.474-4.753-1.295l-.34-.202-3.027.759.803-2.958-.22-.352A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
-              </div>
-              WhatsApp
-            </a>
-            <a class="cpop-item" href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" rel="noopener">
-              <div class="cpop-icon" style="background:#5b43d6;color:#fff;font-size:9px;font-weight:800">MAX</div>
-              MAX
-            </a>
-            <div class="cpop-divider"></div>
-            <button class="cpop-item" onclick="closeContactPopup();openQuickLead()">
-              <div class="cpop-icon" style="background:rgba(192,154,80,.2)">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(192,154,80,1)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              Оставить заявку
-            </button>
-          </div>
-        </div>
+        <button type="button" class="btn-o" onclick="openCommMenu()">Связаться с Айратом</button>
       </div>
       <div class="hero-stats rv">
         <div><div class="hs-n">20+</div><div class="hs-l">Лет в бизнесе</div></div>
@@ -1535,7 +1512,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
     <div class="promo-strip-t"><b>Скидка 20 000 ₽ от Айрата</b><span>Промокод <code>AIRAT-20K</code>, назовите при обращении · <u class="ps-copy">скопировать</u></span></div>
   </div>
   <div class="promo-get-t">Получить скидку удобным способом:</div>
-  <div class="promo-get"><a class="pg-tg" href="#" onclick="return _promoGo('tg')">Telegram</a><a class="pg-wa" href="#" onclick="return _promoGo('wa')">WhatsApp</a></div>
+  <div class="promo-get"><a class="pg-lead" href="#" onclick="hqOpen({title:'Скидка 20 000 ₽',eyebrow:'Промокод AIRAT-20K',sub:'Оставьте номер, Айрат закрепит за вами скидку и перезвонит.',message:'Хочу скидку 20 000 ₽ по промокоду AIRAT-20K',btn:'Получить скидку'});return false">Оставить заявку</a><a class="pg-max" href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" rel="noopener">MAX</a><a class="pg-tg" href="#" onclick="return _promoGo('tg')">Telegram</a><a class="pg-wa" href="#" onclick="return _promoGo('wa')">WhatsApp</a></div>
   </div>
 </section>
 
@@ -1554,7 +1531,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
   <h2 class="sec-h rv2">Новые автомобили<br>из Китая</h2>
   <p style="color:var(--t3);font-size:15px;max-width:520px;line-height:1.7;margin-bottom:8px" class="rv3">
     Официальные цены КНР. Растаможка, доставка и оформление, рассчитаем под ключ.
-    <a href="https://t.me/airatauto" target="_blank" style="color:var(--gold);text-decoration:none;font-weight:700"> Рассчитать для вас →</a>
+    <a href="#" onclick="openCommMenu({title:'Рассчитать новый автомобиль',sub:'Выберите удобный способ связи',text:'Здравствуйте! Хочу рассчитать новый автомобиль из Китая под ключ.',leadTitle:'Рассчитать новый автомобиль'});return false" style="color:var(--gold);text-decoration:none;font-weight:700"> Рассчитать для вас →</a>
   </p>
   <!-- Бренд-карточки: нажми → откроется список моделей -->
   <div class="nc-brand-grid rv3" id="ncBrandGrid"></div>
@@ -1658,7 +1635,8 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
     </div>
     <div class="m-sticky">
       <button type="button" class="ms-lead" onclick="openCarLead('new')">Оставить заявку</button>
-      <button type="button" class="ms-comm" onclick="openCarComm('new')">Связаться ▾</button>
+      <a href="#" data-phtel class="ms-ic2" aria-label="Позвонить" title="Позвонить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      <button type="button" class="ms-ic2" onclick="openCarComm('new')" aria-label="Написать в мессенджер" title="Написать в мессенджер"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
     </div>
   </div>
 </div>
@@ -1750,7 +1728,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
       <p style="font-size:13px;color:var(--t3);line-height:1.7;margin:0">
         Указанные цены являются ориентировочными и могут изменяться в зависимости от курса валют, выбранной комплектации, стоимости доставки и таможенного оформления.
         Для получения актуальной цены и информации о наличии
-        <a href="https://t.me/airatauto" target="_blank" style="color:var(--gold);text-decoration:none;font-weight:700">свяжитесь с нами</a>
+        <a href="#" onclick="openCommMenu();return false" style="color:var(--gold);text-decoration:none;font-weight:700">свяжитесь с нами</a>
         или оставьте заявку через форму обратной связи.
       </p>
     </div>
@@ -1961,19 +1939,19 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 
     <!-- Левая колонка: контакты -->
     <div class="contact-links rv">
-      <div class="contact-col-title">Написать напрямую</div>
-      <a href="https://t.me/airatauto" target="_blank" class="cl rv">
-        <div class="cl-icon cl-tg"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.94c-.12.55-.47.68-.95.42l-2.62-1.93-1.27 1.22c-.14.14-.26.26-.53.26l.19-2.67 4.9-4.43c.21-.19-.05-.29-.33-.1L7.93 14.89l-2.6-.81c-.57-.18-.58-.57.12-.84l10.1-3.9c.47-.17.88.11.73.84z"/></svg></div>
-        <div><div class="cl-lbl">Личный Telegram</div><div class="cl-val">@airatauto</div></div>
+      <div class="contact-col-title">Связаться напрямую</div>
+      <a href="#" class="cl rv3" data-phtel>
+        <div class="cl-icon cl-ph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.21 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="cl-lbl">Телефон</div><div class="cl-val" data-phtext></div></div>
       </a>
+      <a href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" class="cl rv3"><div class="cl-icon cl-max">MAX</div><div><div class="cl-lbl">Мессенджер MAX</div><div class="cl-val">Написать в MAX</div></div></a>
       <a href="#" class="cl rv2" data-phwa>
         <div class="cl-icon cl-wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.822.473 3.53 1.299 5.016L2 22l5.099-1.278A9.946 9.946 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2zm0 18c-1.74 0-3.36-.474-4.753-1.295l-.34-.202-3.027.759.803-2.958-.22-.352A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg></div>
         <div><div class="cl-lbl">WhatsApp</div><div class="cl-val" data-phwatext></div></div>
       </a>
-      <a href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" class="cl rv3"><div class="cl-icon cl-max">MAX</div><div><div class="cl-lbl">Мессенджер MAX</div><div class="cl-val">Написать в MAX</div></div></a>
-      <a href="#" class="cl rv3" data-phtel>
-        <div class="cl-icon cl-ph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.21 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
-        <div><div class="cl-lbl">Телефон</div><div class="cl-val" data-phtext></div></div>
+      <a href="https://t.me/airatauto" target="_blank" class="cl rv">
+        <div class="cl-icon cl-tg"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.94c-.12.55-.47.68-.95.42l-2.62-1.93-1.27 1.22c-.14.14-.26.26-.53.26l.19-2.67 4.9-4.43c.21-.19-.05-.29-.33-.1L7.93 14.89l-2.6-.81c-.57-.18-.58-.57.12-.84l10.1-3.9c.47-.17.88.11.73.84z"/></svg></div>
+        <div><div class="cl-lbl">Личный Telegram</div><div class="cl-val">@airatauto</div></div>
       </a>
       <a href="https://t.me/AiratAuto_import" target="_blank" class="cl rv4">
         <div class="cl-icon cl-tg"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.94c-.12.55-.47.68-.95.42l-2.62-1.93-1.27 1.22c-.14.14-.26.26-.53.26l.19-2.67 4.9-4.43c.21-.19-.05-.29-.33-.1L7.93 14.89l-2.6-.81c-.57-.18-.58-.57.12-.84l10.1-3.9c.47-.17.88.11.73.84z"/></svg></div>
@@ -2030,9 +2008,9 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
 
 <!-- Куки-уведомление (152-ФЗ / Яндекс.Метрика) -->
 <div id="mCta">
-  <a href="#contacts" class="mc-lead" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'});return false;">Оставить заявку</a>
-  <a href="https://t.me/AiratAuto_import" target="_blank" class="mc-ic mc-tg" aria-label="Telegram-канал"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
-  <a href="#" data-phwa target="_blank" class="mc-ic mc-wa" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.822.473 3.53 1.299 5.016L2 22l5.099-1.278A9.946 9.946 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2zm4.5 13.4c-.2.55-1.15 1.06-1.6 1.13-.41.06-.93.09-1.5-.09-.35-.11-.79-.26-1.36-.5-2.39-1.03-3.95-3.43-4.07-3.59-.12-.16-.97-1.29-.97-2.46 0-1.17.61-1.75.83-1.99.22-.24.48-.3.64-.3h.46c.15 0 .35-.06.54.41.2.48.68 1.65.74 1.77.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.31-.36.42-.12.12-.24.25-.1.49.14.24.62 1.02 1.33 1.65.91.81 1.68 1.06 1.92 1.18.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.39.66 1.63.78.24.12.4.18.46.28.06.1.06.58-.14 1.13z"/></svg></a>
+  <a href="#" class="mc-lead" onclick="openQuickLead();return false;">Оставить заявку</a>
+  <a href="#" data-phtel class="mc-ic mc-ic2" aria-label="Позвонить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  <a href="#" class="mc-ic mc-ic2" aria-label="Написать в мессенджер" onclick="openCommMenu();return false;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
 </div>
 <div id="cookieBar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(18,18,24,0.97);border-top:1px solid var(--b1);padding:12px 24px;backdrop-filter:blur(8px)">
   <div style="max-width:900px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
@@ -2086,7 +2064,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
       <div class="cmp-title">Сравнение автомобилей</div>
       <button class="fav-close-btn" onclick="closeCmp()">×</button>
     </div>
-    <div class="cmp-body"><table class="cmp-table" id="cmpTable"></table></div>
+    <div class="cmp-body"><div class="cmp-actions" id="cmpActions"></div><table class="cmp-table" id="cmpTable"></table></div>
   </div>
 </div>
 
@@ -2157,7 +2135,8 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
     </div>
     <div class="m-sticky">
       <button type="button" class="ms-lead" onclick="openCarLead('bu')">Оставить заявку</button>
-      <button type="button" class="ms-comm" onclick="openCarComm('bu')">Связаться ▾</button>
+      <a href="#" data-phtel class="ms-ic2" aria-label="Позвонить" title="Позвонить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      <button type="button" class="ms-ic2" onclick="openCarComm('bu')" aria-label="Написать в мессенджер" title="Написать в мессенджер"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
     </div>
     <button class="m-close" id="mClose">&#10005;</button>
     <button class="fav-btn" id="mFavBtn" onclick="_mFavToggle()" title="В избранное" style="position:absolute;top:12px;right:56px;z-index:10">♡</button>
@@ -3261,12 +3240,10 @@ function clearDirectCmp() {
   _updateCmpFloat();
 }
 
-function openDirectCompare() {
+function openDirectCompare(rerender) {
   if (_directCmp.length < 1) return;
-  if (_directCmp.length < 2) {
-    alert('Добавьте ещё одну машину для сравнения, нажмите ⊞ на любой карточке');
-    return;
-  }
+  var act = document.getElementById('cmpActions');
+  if (act) act.innerHTML = '<div class="cmp-hint">' + (_directCmp.length < 2 ? 'Чтобы сравнить, добавьте ещё одну машину: нажмите ⊞ на её карточке.' : 'Сравниваем ' + _directCmp.length + ' авто. Лучшие значения подсвечены.') + '</div><button type="button" class="cmp-clear" onclick="clearDirectCmp()">Очистить сравнение</button>';
   var table = document.getElementById('cmpTable');
   if (!table) return;
   var cars = _directCmp;
@@ -3305,7 +3282,9 @@ function openDirectCompare() {
   });
   html += '</tbody>';
   table.innerHTML = html;
-  document.getElementById('ovCmp').classList.add('open');
+  var _oc = document.getElementById('ovCmp');
+  if (_oc.classList.contains('open')) return;
+  _oc.classList.add('open');
   history.pushState({airatModal:'cmp'}, '');
   scrollLock();
 }
@@ -3342,7 +3321,7 @@ document.querySelector('.m-tabs').addEventListener('click', e => {
 function _tgContact(data) {
   var r = _airatRef();
   var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  var tid = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  var tid = ctrl ? setTimeout(function() { ctrl.abort(); }, 25000) : null;
   var opts = {
     method: 'POST',
     headers: {'Content-Type': 'text/plain;charset=UTF-8'},
@@ -3416,7 +3395,6 @@ var _lastFormSubmit = 0;
 function _checkFormRateLimit() {
   var now = Date.now();
   if (now - _lastFormSubmit < 15000) {
-    alert('Заявка уже отправляется или только что отправлена. Подождите 15 секунд.');
     return false;
   }
   return true;
@@ -3432,10 +3410,11 @@ function sendMForm(btn) {
   var msg   = (document.getElementById('mFMsg')?.value||'').trim();
   var hp = (document.getElementById('mFWebsite')?.value||'').trim();
   if (hp) return;
-  if (!name) { alert('Укажите ваше имя'); return; }
-  if (!_validPhone(phone)) { alert('Введите корректный номер телефона'); return; }
+  _fclear(btn);
+  if (!_validPhone(phone)) { _fe(btn, _phoneErr, document.getElementById('mFPhone')); return; }
   var consentEl = document.querySelector('#mForm .consent-cb');
-  if (consentEl && !consentEl.checked) { alert('Необходимо согласие на обработку персональных данных'); return; }
+  if (consentEl && !consentEl.checked) { _fe(btn, 'Отметьте согласие на обработку персональных данных'); return; }
+  if (!name) name = 'Без имени';
   if (!_checkFormRateLimit()) return;
   _markFormSubmitted();
   var c = _modalCar || {};
@@ -3447,19 +3426,7 @@ function sendMForm(btn) {
   _tgContact({name: name, phone: phone, car: carInfo, message: fullMsg, link: carLink, ref: getRef()}).then(function() {
     var mf = document.getElementById('mForm');
     if (mf) mf.innerHTML = '<div style="text-align:center;padding:20px 0"><div style="font-size:32px;margin-bottom:10px;color:#4ade80">✓</div><div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:6px">Заявка отправлена!</div><div style="font-size:12px;color:var(--t3)">Мы перезвоним вам в ближайшее время</div></div>';
-  }).catch(function() {
-    _lastFormSubmit = 0;
-btn.textContent = 'Перезвоните мне';
-btn.disabled = false;
-var errBox = document.getElementById('formSendErr');
-if (!errBox) {
-  errBox = document.createElement('div');
-  errBox.id = 'formSendErr';
-  errBox.style.cssText = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(214,31,44,.16);border:1px solid rgba(214,31,44,.45);color:#fff;font-size:12px;line-height:1.45;text-align:center';
-  btn.parentNode.insertBefore(errBox, btn.nextSibling);
-}
-errBox.innerHTML = 'Связь с сервером временно прервалась, заявка могла не уйти. Позвоните <a href="tel:+79510500446" style="color:#fff;font-weight:700;text-decoration:underline">+7 (951) 050-04-46</a> или напишите в <a href="https://t.me/' + (typeof TG_DIRECT !== 'undefined' ? TG_DIRECT : 'AiratAuto') + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">Telegram</a> / <a href="' + (typeof MAX_URL !== 'undefined' ? MAX_URL : '#') + '" target="_blank" rel="noopener" style="color:#c4b5fd;font-weight:700">MAX</a>.';
-});
+  }).catch(function(err) { _leadFail(btn, err, 'Перезвоните мне'); });
 }
 
 // ── Реферальные ссылки ────────────────────────────────────────────────────────
@@ -3601,9 +3568,10 @@ function sendForm(btn) {
   const phone= f.querySelector('input[type=tel]').value.trim();
   const msg  = f.querySelector('textarea').value.trim();
   const consent = f.querySelector('.consent-cb');
-  if (!name) { alert('Укажите ваше имя'); return; }
-  if (!_validPhone(phone)) { alert('Введите корректный номер телефона'); return; }
-  if (consent && !consent.checked) { alert('Необходимо согласие на обработку персональных данных'); return; }
+  _fclear(btn);
+  if (!name) { _fe(btn, 'Укажите, как к вам обращаться', f.querySelector('input[type=text]')); return; }
+  if (!_validPhone(phone)) { _fe(btn, _phoneErr, f.querySelector('input[type=tel]')); return; }
+  if (consent && !consent.checked) { _fe(btn, 'Отметьте согласие на обработку персональных данных'); return; }
   if (!_checkFormRateLimit()) return;
   _markFormSubmitted();
 
@@ -3620,12 +3588,7 @@ function sendForm(btn) {
       '<div style="font-size:14px;color:rgba(255,255,255,.55)">Свяжемся с вами в ближайшее время</div>' +
       '</div>';
   })
-  .catch(() => {
-    _lastFormSubmit = 0;
-    btn.textContent = origTxt;
-    btn.disabled = false;
-    alert('Не удалось отправить. Позвоните нам напрямую.');
-  });
+  .catch((err) => { _leadFail(btn, err, origTxt); });
 }
 
 const obs = new IntersectionObserver((entries) => {
@@ -3636,7 +3599,7 @@ document.querySelectorAll('.rv,.rv2,.rv3,.rv4').forEach(el => obs.observe(el));
 // ── CUSTOMS BREAKDOWN, курсы (должны быть до render() из-за TDZ)
 let _CNY_RATE = 12.4195;  // ЦБ (обновляется живым курсом)
 let _VTB_RATE = 12.6735;
-const _VTB_TIME = '2026-12-02T23:50:00.184';  // время курса ВТБ на момент сборки, rates.json применяем, только если он свежее  // ВТБ, реальный курс покупки юаней (выше ЦБ)
+const _VTB_TIME = '2026-12-03T07:50:00.776';  // время курса ВТБ на момент сборки, rates.json применяем, только если он свежее  // ВТБ, реальный курс покупки юаней (выше ЦБ)
 let _USD_RUB  = 80.0;  // 19.11: курс доллара ЦБ (обновляется живым курсом)
 let _EUR_RUB  = 88.2826;   // курс евро (обновляется живым курсом)
 const _DELIV_Y  = 15000;   // доставка до Уссурийска, юани
@@ -4033,7 +3996,9 @@ function renderNewShowcase() {
     const lsStr = lsMatch ? lsMatch[1] + ' л.с.' : '';
     const pr = nc.price_disp_yuan || nc.price_yuan || 0;
     return `<div class="nc-sc-card" data-ncbi="${nc._ni}">
-      <div class="nc-sc-img-wrap">${img}${fallback}<div class="nc-sc-badge">НОВЫЙ</div></div>
+      <div class="nc-sc-img-wrap">${img}${fallback}<div class="nc-sc-badge">НОВЫЙ</div>
+        <button class="fav-btn ${isFav(String(nc._ni))?'on':''}" onclick="event.stopPropagation();toggleFav('${nc._ni}','new')" title="В избранное">${isFav(String(nc._ni))?'♥':'♡'}</button>
+        <button class="cmp-card-btn ${isInCmp(String(nc._ni))?'on':''}" onclick="event.stopPropagation();toggleCmp('${nc._ni}','new')" title="Сравнить">⊞</button></div>
       <div class="nc-sc-body">
         <div class="nc-sc-name">${nc.model}</div>
         <div class="nc-sc-complect">${nc.complect||''}</div>
@@ -4070,6 +4035,8 @@ function openBrandPanel(brand, cars) {
       <div class="nc-sc-img-wrap">
         ${img}${fallback}
         <div class="nc-sc-badge">НОВЫЙ</div>
+        <button class="fav-btn ${isFav(String(nc._ni))?'on':''}" onclick="event.stopPropagation();toggleFav('${nc._ni}','new')" title="В избранное">${isFav(String(nc._ni))?'♥':'♡'}</button>
+        <button class="cmp-card-btn ${isInCmp(String(nc._ni))?'on':''}" onclick="event.stopPropagation();toggleCmp('${nc._ni}','new')" title="Сравнить">⊞</button>
       </div>
       <div class="nc-sc-body">
         <div class="nc-sc-name">${nc.model}</div>
@@ -4515,6 +4482,7 @@ function openCompare() {
   });
   html += '</tbody>';
   table.innerHTML = html;
+  var _ca = document.getElementById('cmpActions'); if (_ca) _ca.innerHTML = '';
   closeFavPanel();
   document.getElementById('ovCmp').classList.add('open');
   history.pushState({airatModal: 'cmp'}, '');
@@ -4527,24 +4495,6 @@ function closeCmp() {
 document.getElementById('ovCmp').addEventListener('click', function(e) {
   if (e.target === document.getElementById('ovCmp')) closeCmp();
 });
-
-// ── Форма регистрации (через Telegram) ────────────────────────────────────
-function openRegForm() {
-  var phone = prompt('Введите ваш номер телефона для регистрации:');
-  if (!phone || !phone.trim()) return;
-  // Отправляем как заявку через contact API
-  _tgContact({
-    name: 'Регистрация',
-    phone: phone.trim(),
-    message: 'Хочет зарегистрироваться и сохранить избранное (' + _favs.length + ' авто): '
-      + _favs.map(function(f) { return f.brand+' '+f.model; }).join(', '),
-    ref: getRef(),
-  }).then(function() {
-    alert('Готово! Айрат свяжется с вами в ближайшее время.');
-  }).catch(function() {
-    alert('Ошибка отправки. Напишите нам напрямую в Telegram.');
-  });
-}
 
 // Инициализация
 _loadFavs();
@@ -4582,10 +4532,11 @@ function sendNcmForm(btn) {
   var msg   = (document.getElementById('ncmFMsg')?.value||'').trim();
   var hp = (document.getElementById('ncmFWebsite')?.value||'').trim();
   if (hp) return;
-  if (!name) { alert('Укажите ваше имя'); return; }
-  if (!_validPhone(phone)) { alert('Введите корректный номер телефона'); return; }
+  _fclear(btn);
+  if (!_validPhone(phone)) { _fe(btn, _phoneErr, document.getElementById('ncmFPhone')); return; }
   var consentEl = btn.closest('#ncmForm')?.querySelector('.consent-cb') || btn.parentElement?.querySelector('.consent-cb');
-  if (consentEl && !consentEl.checked) { alert('Необходимо согласие на обработку персональных данных'); return; }
+  if (consentEl && !consentEl.checked) { _fe(btn, 'Отметьте согласие на обработку персональных данных'); return; }
+  if (!name) name = 'Без имени';
   if (!_checkFormRateLimit()) return;
   _markFormSubmitted();
   var nc = window._ncmCar || {};
@@ -4606,12 +4557,7 @@ function sendNcmForm(btn) {
       f.parentNode.insertBefore(ok, f);
     }
   })
-  .catch(function() {
-    _lastFormSubmit = 0;
-    btn.textContent = origTxt;
-    btn.disabled = false;
-    alert('Не удалось отправить. Позвоните нам напрямую.');
-  });
+  .catch(function(err) { _leadFail(btn, err, origTxt); });
 }
 
 // ── LIGHTBOX ──────────────────────────────────────────────────────────────────
@@ -5050,18 +4996,19 @@ function qzRender(){
    '<input type="tel" id="qzPhone" placeholder="Телефон" autocomplete="tel">'+
    '<label class="qz-small"><input type="checkbox" id="qzOk" checked style="margin:0 6px 0 0;vertical-align:middle">Согласен на обработку персональных данных (<a href="/policy.html" target="_blank">политика</a>)</label>'+
    '<button class="qz-send" onclick="qzSend(this)">Получить подборку</button>'+
-   '<div class="qz-small" style="margin-top:12px">Или напишите сразу, ответы уже в сообщении:</div>'+
-   '<div class="qz-alt"><a href="https://t.me/airatauto?text='+encodeURIComponent(msg)+'" target="_blank">Telegram</a><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank">WhatsApp</a></div>'+back;
+   '<div class="qz-small" style="margin-top:12px">Или свяжитесь удобным способом:</div>'+
+   '<div class="qz-alt"><a href="tel:+'+atob('Nzk1MTA1MDA0NDY=')+'">Позвонить</a><a href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" rel="noopener">MAX</a><a href="https://t.me/airatauto?text='+encodeURIComponent(msg)+'" target="_blank">Telegram</a><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank">WhatsApp</a></div>'+back;
 }
 function qzSend(btn){
   var n=(document.getElementById('qzName').value||'').trim(),p=(document.getElementById('qzPhone').value||'').trim();
-  if(p.replace(/\D/g,'').length<10){alert('Укажите номер телефона');return}
-  if(!document.getElementById('qzOk').checked){alert('Нужно согласие на обработку персональных данных');return}
+  _fclear(btn);
+  if(!_validPhone(p)){_fe(btn,_phoneErr,document.getElementById('qzPhone'));return}
+  if(!document.getElementById('qzOk').checked){_fe(btn,'Отметьте согласие на обработку персональных данных');return}
   btn.disabled=true;btn.textContent='Отправляем...';
   _tgContact({name:n||'Без имени',phone:p,car:'Подбор (квиз)',message:qzSummary()}).then(function(){
     ymGoal('quiz_send');document.getElementById('qzBar').style.width='100%';
     document.getElementById('qzBody').innerHTML='<div class="qz-q">Заявка отправлена</div><div style="color:var(--t2);font-size:15px;line-height:1.6">Айрат подберёт варианты и свяжется с вами в ближайшее время.</div>';
-  }).catch(function(){btn.disabled=false;btn.textContent='Получить подборку';alert('Не получилось отправить. Напишите нам в Telegram или WhatsApp.')});
+  }).catch(function(err){_leadFail(btn,err,'Получить подборку')});
 }
 function heroPick(){
   var b=document.getElementById('qpBrand').value,m=parseInt(document.getElementById('qpBudget').value)||0;
@@ -5082,18 +5029,19 @@ function qpOrder(b,m,inCat){
   R.innerHTML='<div class="qpr"><div class="qpr-h">'+head+'</div><div class="qpr-s">'+sub+'</div>'+
    '<div class="qpr-f"><input id="qprName" placeholder="Имя"><input id="qprPhone" type="tel" placeholder="Телефон"><button class="qpr-b" onclick="qprSend(this)">Получить варианты</button></div>'+
    '<label class="qpr-ok"><input type="checkbox" id="qprOk" checked> Согласен на обработку <a href="/policy.html" target="_blank">персональных данных</a></label>'+
-   '<a class="qpr-wa" href="'+wa+'" target="_blank" rel="noopener">или написать Айрату в WhatsApp</a></div>';
+   '<a class="qpr-wa" href="#" onclick="qprComm();return false">или выбрать другой способ связи</a></div>';
   R.dataset.b=b;R.dataset.m=m;R.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function qprSend(btn){
   var R=document.getElementById('qpRes'),n=(document.getElementById('qprName').value||'').trim(),p=(document.getElementById('qprPhone').value||'').trim();
-  if(p.replace(/\D/g,'').length<10){alert('Укажите номер телефона');return}
-  if(!document.getElementById('qprOk').checked){alert('Нужно согласие на обработку персональных данных');return}
+  _fclear(btn);
+  if(!_validPhone(p)){_fe(btn,_phoneErr,document.getElementById('qprPhone'));return}
+  if(!document.getElementById('qprOk').checked){_fe(btn,'Отметьте согласие на обработку персональных данных');return}
   var b=R.dataset.b||'Любая марка',m=+R.dataset.m||0;
   btn.disabled=true;btn.textContent='Отправляем...';
   _tgContact({name:n||'Без имени',phone:p,car:'Быстрый подбор: '+b,message:'Марка: '+b+'\nБюджет: '+(m?'до '+new Intl.NumberFormat('ru-RU').format(m)+' ₽':'любой')}).then(function(){
     R.innerHTML='<div class="qpr"><div class="qpr-h">Заявка отправлена</div><div class="qpr-s">Айрат подберёт варианты и свяжется с вами в ближайшее время.</div></div>';
-  }).catch(function(){btn.disabled=false;btn.textContent='Получить варианты';alert('Не получилось отправить. Напишите нам в WhatsApp или Telegram.')});
+  }).catch(function(err){_leadFail(btn,err,'Получить варианты')});
 }
 (function(){try{var s=document.getElementById('qpBrand'),L=_brandList();
   function grp(label,arr){var g=document.createElement('optgroup');g.label=label;arr.forEach(function(b){var o=document.createElement('option');o.value=b;o.textContent=b;g.appendChild(o)});s.appendChild(g)}
@@ -5217,19 +5165,6 @@ var r=window.runTCCalc,used=false;if(typeof r==='function')window.runTCCalc=func
 .hq-alt a{flex:1;text-align:center;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);color:var(--t2);font-size:13px;font-weight:600;text-decoration:none}
 .hq-ok{text-align:center;padding:20px 0;font-size:15px;color:var(--t2)}
 </style>
-<div class="hq-ov" id="hqOv" onclick="if(event.target===this)hqClose()">
-  <div class="hq-box">
-    <button class="hq-x" onclick="hqClose()" aria-label="Закрыть">&#10005;</button>
-    <div id="hqBody">
-      <div class="hq-t" id="hqCar">Оставить заявку</div>
-      <div class="hq-s">Оставьте контакты, Айрат свяжется с вами и подберёт варианты.</div>
-      <input class="finp" type="text" id="hqName" placeholder="Ваше имя" autocomplete="name">
-      <input class="finp" type="tel" id="hqPhone" placeholder="Номер телефона" autocomplete="tel">
-      <label class="consent-wrap"><input class="consent-cb" type="checkbox" id="hqOk" checked><span class="consent-txt">Согласен на <a href="/policy.html" target="_blank">обработку персональных данных</a> (152-ФЗ)</span></label>
-      <button class="hq-send" onclick="hqSend(this)">Отправить заявку</button>
-    </div>
-  </div>
-</div>
 <script>
 (function(){
   var NAMES={'carA1':'Айрат, основатель AIRAT AUTO · с 2004 года','carA2':'Переговоры в автосалоне в Китае','carA3':'Проверяем машину и документы на месте','carA4':'Личные встречи с продавцами в Китае','carA5':'Каждую сделку веду лично'};
@@ -5253,33 +5188,87 @@ var r=window.runTCCalc,used=false;if(typeof r==='function')window.runTCCalc=func
   setInterval(tick,400); tick();
   wrap.addEventListener('click',function(){var a=document.getElementById('about');if(a)a.scrollIntoView({behavior:'smooth'})});
 })();
-var _hqCar='';
-function openQuickLead(){
-  hqOpen('');
-}
-function hqOpen(car){
-  _hqCar=car||'';
-  document.getElementById('hqCar').textContent=_hqCar || 'Оставить заявку';
-  document.getElementById('hqOv').classList.add('open');
-  try{_airatEvent('hero_order')}catch(e){}
-}
-function hqClose(){document.getElementById('hqOv').classList.remove('open')}
-function hqSend(btn){
-  var n=(document.getElementById('hqName').value||'').trim(), p=(document.getElementById('hqPhone').value||'').trim();
-  if(!_validPhone(p)){alert('Введите корректный номер телефона');return}
-  if(!document.getElementById('hqOk').checked){alert('Нужно согласие на обработку персональных данных');return}
-  if(!_checkFormRateLimit())return;
-  _markFormSubmitted();
-  btn.disabled=true;btn.textContent='Отправляем…';
-  _tgContact({name:n||'Без имени',phone:p,car:_hqCar,message:'Быстрая заявка с сайта'}).then(function(){
-    document.getElementById('hqBody').innerHTML='<div class="hq-ok"><div style="font-size:36px;color:#4ade80;margin-bottom:8px">✓</div>Спасибо! Айрат свяжется с вами в ближайшее время.</div>';
-  }).catch(function(){_lastFormSubmit=0;btn.disabled=false;btn.textContent='Отправить заявку';alert('Не удалось отправить, позвоните нам напрямую')});
-}
 </script>
 
-<!-- Единое анимированное меню связи -->
-<div class="comm-ov" id="commSheetOv" onclick="if(event.target===this)closeCommMenu()">
-  <div class="comm-sheet">
+<!-- 03.12 CLAUDE: единая форма заявки + единое меню связи (заменяет fix-* блоки) -->
+<style id="ux1203">
+.hq-ov{position:fixed;inset:0;z-index:10050;background:rgba(5,6,10,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+.hq-ov.open{display:flex}
+.hq-box{width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;background:#14161e;border:1px solid rgba(255,255,255,.11);border-radius:20px;padding:26px 24px 22px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.hq-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hq-x:hover{background:rgba(255,255,255,.12)}
+.hq-ey{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700;padding-right:40px}
+.hq-t{font-size:21px;font-weight:800;margin:6px 40px 6px 0;line-height:1.25;color:#fff}
+.hq-s{font-size:13.5px;color:var(--t3);margin-bottom:16px;line-height:1.5}
+.hq-f{margin-bottom:12px}
+.hq-f label{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:6px}
+.hq-box .finp{width:100%;margin:0;font-size:16px;padding:14px 15px;border-radius:12px}
+.hq-box textarea.finp{min-height:76px;resize:vertical}
+.finp.bad{border-color:#e5484d!important;background:rgba(229,72,77,.08)!important}
+.f-hint{font-size:12px;color:#ff8a8f;margin-top:6px;line-height:1.4;display:none}
+.f-hint.on{display:block}
+.hq-send{width:100%;padding:16px;border-radius:12px;border:none;background:var(--red);color:#fff;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:6px;box-shadow:0 6px 20px rgba(214,31,44,.3)}
+.hq-send:disabled{opacity:.7;cursor:default}
+.hq-or{margin-top:14px;font-size:12.5px;color:var(--t3);text-align:center;line-height:1.6}
+.hq-or a{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.hq-ok{text-align:center;padding:18px 0 4px}
+.hq-ok-ic{width:56px;height:56px;border-radius:50%;background:rgba(74,222,128,.14);color:#4ade80;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.hq-ok b{display:block;font-size:18px;color:#fff;margin-bottom:6px}
+.hq-ok span{display:block;font-size:14px;color:var(--t2);line-height:1.5}
+.hq-ok button{margin-top:18px;padding:12px 28px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--s2);color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.f-msg{margin-top:10px;padding:11px 13px;border-radius:11px;font-size:13px;line-height:1.5;text-align:left}
+.f-msg.err{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.45);color:#ffd5d7}
+.f-msg.warn{background:rgba(192,154,80,.12);border:1px solid rgba(192,154,80,.45);color:#f3e3c0}
+.f-msg a{color:#fff;font-weight:700;white-space:nowrap}
+@media(max-width:768px){
+  .hq-ov{align-items:flex-end;padding:0}
+  .hq-box{max-width:100%;max-height:92vh;border-radius:22px 22px 0 0;border-bottom:none;padding:22px 18px calc(20px + env(safe-area-inset-bottom,12px))}
+}
+#commSheetOv{z-index:10040}
+.comm-note{margin-top:12px;font-size:11.5px;color:var(--t3);line-height:1.5;text-align:center}
+.comm-item .comm-tx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* панель действий в карточке авто: одна главная кнопка + 2 иконки */
+.m-sticky .ms-lead{flex:1 1 auto!important}
+.m-sticky .ms-ic2{flex:0 0 52px!important;width:52px;background:var(--s2)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;border-radius:11px!important}
+.m-sticky .ms-ic2 svg{display:block}
+.m-sticky .ms-comm{display:none!important}
+/* нижняя полоса на телефоне не перекрывает окна */
+body.ov-any #mCta{transform:translateY(160%)!important;pointer-events:none}
+#mCta .mc-ic2{width:52px;flex:0 0 52px;background:#1B1C25;border:1px solid rgba(255,255,255,.16);color:#fff}
+/* бургер-меню: всё помещается в экран */
+.mob-menu{padding:72px 22px calc(24px + env(safe-area-inset-bottom,12px))!important}
+.mob-menu>a{font-size:19px!important;padding:10px 0!important}
+.mob-menu-foot{margin-top:16px!important;padding-top:4px!important;gap:8px!important}
+.mob-menu-foot .btn-o{width:100%;box-sizing:border-box;padding:13px 14px!important;font-size:15px!important;min-height:48px}
+.mm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mob-menu .mm-row a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:var(--s2);color:#fff;font-size:14px!important;font-weight:700;letter-spacing:0;text-decoration:none;padding:0 6px!important;text-align:center}
+.mm-note{font-size:11px;color:var(--t3);text-align:center;line-height:1.45}
+/* сравнение */
+.cmp-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 14px 4px}.cmp-actions:empty{display:none}
+.cmp-hint{font-size:13px;color:var(--t2);line-height:1.5}
+.cmp-clear{padding:8px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--t2);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.cmp-clear:hover{color:#fff;border-color:rgba(214,31,44,.6)}
+.cmp-rm-btn{font-size:12px!important;padding:6px 10px!important;margin-top:8px!important}
+.nc-sc-img-wrap .fav-btn,.nc-sc-img-wrap .cmp-card-btn{z-index:3}
+/* промо: способы получить скидку */
+.promo-get{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.promo-get a,.promo-get button{flex:1 1 120px;max-width:200px}
+.pg-lead{background:var(--red)!important;color:#fff!important;border:none!important}
+.pg-max{background:#5b43d6!important;color:#fff!important}
+/* калькулятор: тёмный выпадающий список в любом браузере */
+#tcAge,.tc-select{color-scheme:dark;background-color:#1B1C25!important;color:#fff!important}
+#tcAge option,.tc-select option{background:#14151b!important;color:#fff!important}
+</style>
+
+<div class="hq-ov" id="hqOv">
+  <div class="hq-box" role="dialog" aria-modal="true" aria-labelledby="hqCar">
+    <button type="button" class="hq-x" onclick="hqClose()" aria-label="Закрыть">&#10005;</button>
+    <div id="hqBody"></div>
+  </div>
+</div>
+
+<div class="comm-ov" id="commSheetOv">
+  <div class="comm-sheet" role="dialog" aria-modal="true" aria-labelledby="commTitle">
     <div class="comm-drag"></div>
     <div class="comm-head">
       <div>
@@ -5289,72 +5278,300 @@ function hqSend(btn){
       <button type="button" class="comm-close" onclick="closeCommMenu()" aria-label="Закрыть">✕</button>
     </div>
     <div class="comm-list">
-      <button type="button" class="comm-item primary" id="commLeadBtn">
+      <button type="button" class="comm-item primary" id="commLeadBtn" onclick="_commLead()">
         <div class="comm-ic" style="background:var(--red);color:#fff">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </div>
-        <div class="comm-tx"><b>Оставить заявку</b><span>Перезвоним и подберём авто</span></div>
+        <div class="comm-tx"><b>Оставить заявку</b><span>Работает без VPN, мы перезвоним сами</span></div>
         <span class="comm-arr">→</span>
       </button>
-      <a href="#" data-phtel class="comm-item" id="commCallBtn" onclick="closeCommMenu()">
+      <a href="#" data-phtel class="comm-item" id="commCallBtn" onclick="setTimeout(closeCommMenu,200)">
         <div class="comm-ic" style="background:rgba(255,255,255,.1);color:#fff">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         </div>
-        <div class="comm-tx"><b>Позвонить</b><span data-phtext>Набрать номер телефона</span></div>
+        <div class="comm-tx"><b>Позвонить</b><span data-phtext></span></div>
         <span class="comm-arr">→</span>
       </a>
-      <a href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" rel="noopener" class="comm-item" id="commMaxBtn" onclick="closeCommMenu()">
+      <a href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" rel="noopener" class="comm-item" id="commMaxBtn" onclick="setTimeout(closeCommMenu,200)">
         <div class="comm-ic" style="background:#5b43d6;color:#fff;font-size:10px;font-weight:900">MAX</div>
-        <div class="comm-tx"><b>MAX</b><span>Написать в мессенджер MAX</span></div>
+        <div class="comm-tx"><b>MAX</b><span>Российский мессенджер, работает без VPN</span></div>
         <span class="comm-arr">→</span>
       </a>
-      <a href="https://t.me/airatauto" target="_blank" rel="noopener" class="comm-item" id="commTgBtn" onclick="closeCommMenu()">
+      <a href="https://t.me/airatauto" target="_blank" rel="noopener" class="comm-item" id="commTgBtn" onclick="setTimeout(closeCommMenu,200)">
         <div class="comm-ic" style="background:#229ED9;color:#fff">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.94c-.12.55-.47.68-.95.42l-2.62-1.93-1.27 1.22c-.14.14-.26.26-.53.26l.19-2.67 4.9-4.43c.21-.19-.05-.29-.33-.1L7.93 14.89l-2.6-.81c-.57-.18-.58-.57.12-.84l10.1-3.9c.47-.17.88.11.73.84z"/></svg>
         </div>
-        <div class="comm-tx"><b>Telegram</b><span>Написать напрямую @airatauto</span></div>
+        <div class="comm-tx"><b>Telegram</b><span>@airatauto</span></div>
         <span class="comm-arr">→</span>
       </a>
-      <a href="#" data-phwa target="_blank" rel="noopener" class="comm-item" id="commWaBtn" onclick="closeCommMenu()">
+      <a href="#" data-phwa target="_blank" rel="noopener" class="comm-item" id="commWaBtn" onclick="setTimeout(closeCommMenu,200)">
         <div class="comm-ic" style="background:#25D366;color:#fff">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.822.473 3.53 1.299 5.016L2 22l5.099-1.278A9.946 9.946 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2zm0 18c-1.74 0-3.36-.474-4.753-1.295l-.34-.202-3.027.759.803-2.958-.22-.352A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
         </div>
-        <div class="comm-tx"><b>WhatsApp</b><span>Написать в чат WhatsApp</span></div>
+        <div class="comm-tx"><b>WhatsApp</b><span data-phwatext></span></div>
         <span class="comm-arr">→</span>
       </a>
     </div>
+    <div class="comm-note">Если Telegram или WhatsApp не открываются, оставьте заявку или позвоните: мы перезвоним сами.</div>
   </div>
 </div>
-<script>
-function openCommMenu(opts) {
-  opts = opts || {};
-  var ov = document.getElementById('commSheetOv');
-  if (!ov) return;
-  document.getElementById('commTitle').textContent = opts.title || 'Связаться с Айратом';
-  document.getElementById('commSub').textContent = opts.sub || 'Выберите удобный способ связи';
-  var msg = opts.text || '';
-  var enc = encodeURIComponent(msg);
-  var tg = document.getElementById('commTgBtn');
-  var wa = document.getElementById('commWaBtn');
-  if (tg) tg.href = 'https://t.me/' + TG + (msg ? '?text=' + enc : '');
-  if (wa) wa.href = 'https://wa.me/' + WA + (msg ? '?text=' + enc : '');
-  var leadBtn = document.getElementById('commLeadBtn');
-  if (leadBtn) {
-    leadBtn.onclick = function() {
-      closeCommMenu();
-      if (typeof opts.onLead === 'function') {
-        opts.onLead();
-      } else {
-        hqOpen(opts.car || '');
-      }
-    };
+
+<script id="ux1203js">
+(function(){
+  var CALL_RAW = atob('Nzk1MTA1MDA0NDY='), CALL_TXT = atob('KzcgKDk1MSkgMDUwLTA0LTQ2'), WA_RAW = atob('NzkyNzI3NjkwMDQ='), WA_TXT = atob('KzcgKDkyNykgMjc2LTkwLTA0');
+  window._callLinkHtml = function(){ return '<a href="tel:+' + CALL_RAW + '">' + CALL_TXT + '</a>'; };
+  function fillPhones(root){
+    (root || document).querySelectorAll('[data-phtext]').forEach(function(el){ el.textContent = CALL_TXT; });
+    (root || document).querySelectorAll('[data-phwatext]').forEach(function(el){ el.textContent = WA_TXT; });
+    (root || document).querySelectorAll('[data-phtel]').forEach(function(a){ a.href = 'tel:+' + CALL_RAW; if (a.classList.contains('ms-ic2') || a.classList.contains('mc-ic2')) a.title = 'Позвонить ' + CALL_TXT; });
   }
-  ov.classList.add('open');
+  fillPhones();
+
+  // ── Блокировка прокрутки страницы, пока открыто окно (считаем открытые окна) ──
+  var _ownLocks = 0;
+  function lockOwn(){ if (!_ownLocks++) { window._hqPrevOv = document.documentElement.style.overflow; scrollLock(); } }
+  function unlockOwn(){
+    if (_ownLocks > 0 && !--_ownLocks) {
+      var other = document.querySelector('.ov.open, .fav-panel.open, .qz-ov.open, .mob-menu.open');
+      if (!other) scrollUnlock();
+    }
+  }
+
+  // ── Подсказки в формах вместо всплывающих окон браузера ──
+  function _box(btn){
+    var box = btn && btn.parentNode ? btn.parentNode.querySelector(':scope > .f-msg') : null;
+    if (!box && btn && btn.parentNode) { box = document.createElement('div'); box.className = 'f-msg'; btn.parentNode.insertBefore(box, btn.nextSibling); }
+    return box;
+  }
+  window._fe = function(btn, msg, field){
+    var box = _box(btn); if (!box) return;
+    box.className = 'f-msg err'; box.innerHTML = msg;
+    if (field) { field.classList.add('bad'); try { field.focus({preventScroll:false}); } catch(e){} }
+  };
+  window._fclear = function(btn){
+    if (!btn || !btn.parentNode) return;
+    var b = btn.parentNode.querySelector(':scope > .f-msg'); if (b) b.remove();
+    btn.parentNode.querySelectorAll('.finp.bad, input.bad').forEach(function(x){ x.classList.remove('bad'); });
+  };
+  document.addEventListener('input', function(e){
+    var t = e.target; if (!t || !t.classList) return;
+    if (t.classList.contains('bad')) t.classList.remove('bad');
+    var p = t.closest('#hqBody, .contact-form, #mForm, #ncmForm, #qzBody, .qpr');
+    if (p) { var m = p.querySelector('.f-msg.err'); if (m) m.remove(); }
+  }, true);
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'checkbox') return;
+    var p = t.closest('#hqBody, .contact-form, #mForm, #ncmForm, #qzBody, .qpr');
+    if (p) { var m = p.querySelector('.f-msg.err'); if (m) m.remove(); }
+  }, true);
+
+  // Сообщение при сбое отправки: без всплывающих окон, с понятным выходом
+  window._leadFail = function(btn, err, label){
+    btn.disabled = false; btn.textContent = label || 'Отправить заявку';
+    var box = _box(btn); if (!box) return;
+    if (err && err.name === 'AbortError') {
+      box.className = 'f-msg warn';
+      box.innerHTML = 'Сервер отвечает дольше обычного. Скорее всего, заявка уже у нас. Если мы не перезвоним в течение 15 минут, позвоните: ' + _callLinkHtml() + '.';
+    } else {
+      box.className = 'f-msg err';
+      box.innerHTML = 'Не получилось отправить: нет связи с сервером. Проверьте интернет и нажмите кнопку ещё раз или позвоните: ' + _callLinkHtml() + '.';
+    }
+  };
+
+  // Номер телефона: российский мобильный = 11 цифр (+7 и 10 цифр), иностранный 10–15
+  window._validPhone = function(p){
+    var d = (p || '').replace(/\D/g, '');
+    if (d[0] === '7' || d[0] === '8') return d.length === 11;
+    return d.length >= 10 && d.length <= 15;
+  };
+  window._phoneErr = 'Введите номер полностью: +7 и ещё 10 цифр';
+
+  // Защита от двойного нажатия без всплывающих окон
+  window._checkFormRateLimit = function(){ return true; };
+  window._markFormSubmitted = function(){};
+
+  // ── Форма заявки (одна на весь сайт) ──
+  var _hq = {};
+  function hqForm(){
+    var esc = function(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    return '<div class="hq-ey">' + esc(_hq.eyebrow || 'Заявка') + '</div>' +
+      '<div class="hq-t" id="hqCar">' + esc(_hq.title || 'Оставить заявку') + '</div>' +
+      '<div class="hq-s">' + esc(_hq.sub || 'Оставьте номер, Айрат перезвонит, ответит на вопросы и посчитает цену под ключ.') + '</div>' +
+      '<div class="hq-f"><label for="hqPhone">Телефон *</label><input class="finp" type="tel" id="hqPhone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel"></div>' +
+      '<div class="hq-f"><label for="hqName">Как к вам обращаться</label><input class="finp" type="text" id="hqName" placeholder="Имя" autocomplete="name"></div>' +
+      (_hq.noComment ? '' : '<div class="hq-f"><label for="hqMsg">Комментарий</label><textarea class="finp" id="hqMsg" rows="2" placeholder="' + esc(_hq.ph || 'Например: удобное время для звонка, город, бюджет') + '"></textarea></div>') +
+      '<label class="consent-wrap"><input class="consent-cb" type="checkbox" id="hqOk" checked><span class="consent-txt">Согласен на <a href="/policy.html" target="_blank">обработку персональных данных</a> (152-ФЗ)</span></label>' +
+      '<button type="button" class="hq-send" id="hqSendBtn" onclick="hqSend(this)">' + esc(_hq.btn || 'Отправить заявку') + '</button>' +
+      '<div class="hq-or">или позвоните сами: ' + _callLinkHtml() + '</div>';
+  }
+  // hqOpen(title) или hqOpen({title, sub, car, message, eyebrow, btn, link})
+  window.hqOpen = function(o){
+    if (typeof o === 'string' || !o) o = {car: o || '', title: o || ''};
+    _hq = o; _hq.car = o.car || '';
+    if (!o.title) _hq.title = 'Оставить заявку';
+    if (_hq.car && !o.eyebrow) _hq.eyebrow = 'Заявка по автомобилю';
+    if (_hq.car && !o.sub) _hq.sub = 'Перезвоним, проверим наличие и посчитаем точную цену под ключ.';
+    document.getElementById('hqBody').innerHTML = hqForm();
+    var ov = document.getElementById('hqOv');
+    if (!ov.classList.contains('open')) { ov.classList.add('open'); lockOwn(); }
+    setTimeout(function(){ var p = document.getElementById('hqPhone'); if (p && window.innerWidth > 768) try { p.focus(); } catch(e){} }, 60);
+    try { _airatEvent('hero_order'); } catch(e){}
+  };
+  window.openQuickLead = function(){ hqOpen({title: 'Оставить заявку'}); };
+  window.hqClose = function(){
+    var ov = document.getElementById('hqOv');
+    if (ov && ov.classList.contains('open')) { ov.classList.remove('open'); unlockOwn(); }
+  };
+  document.getElementById('hqOv').addEventListener('click', function(e){ if (e.target === this) hqClose(); });
+  var _hqBusy = false;
+  window.hqSend = function(btn){
+    if (_hqBusy) return;
+    var nEl = document.getElementById('hqName'), pEl = document.getElementById('hqPhone'), mEl = document.getElementById('hqMsg');
+    var n = (nEl.value || '').trim(), p = (pEl.value || '').trim(), m = mEl ? (mEl.value || '').trim() : '';
+    _fclear(btn);
+    if (!_validPhone(p)) { _fe(btn, _phoneErr, pEl); return; }
+    if (!document.getElementById('hqOk').checked) { _fe(btn, 'Отметьте согласие на обработку персональных данных, без него мы не можем принять заявку.'); return; }
+    _hqBusy = true; btn.disabled = true; btn.textContent = 'Отправляем…';
+    var msg = [_hq.message || '', m ? 'Комментарий: ' + m : ''].filter(Boolean).join('\n') || 'Заявка с сайта';
+    _tgContact({name: n || 'Без имени', phone: p, car: _hq.car || '', message: msg, link: _hq.link || ''}).then(function(){
+      _hqBusy = false;
+      document.getElementById('hqBody').innerHTML = '<div class="hq-ok"><div class="hq-ok-ic">✓</div><b>Заявка отправлена</b><span>Айрат перезвонит вам в ближайшее время' + (_hq.car ? ' по ' + _hq.car.replace(/</g, '&lt;') : '') + '.</span><button type="button" onclick="hqClose()">Готово</button></div>';
+    }).catch(function(err){ _hqBusy = false; _leadFail(btn, err, _hq.btn || 'Отправить заявку'); });
+  };
+
+  // ── Меню связи ──
+  var _comm = {};
+  window.openCommMenu = function(opts){
+    _comm = opts || {};
+    var ov = document.getElementById('commSheetOv'); if (!ov) return;
+    document.getElementById('commTitle').textContent = _comm.title || 'Связаться с Айратом';
+    document.getElementById('commSub').textContent = _comm.sub || 'Выберите удобный способ связи';
+    var enc = _comm.text ? encodeURIComponent(_comm.text) : '';
+    var tg = document.getElementById('commTgBtn'), wa = document.getElementById('commWaBtn');
+    if (tg) tg.href = 'https://t.me/' + TG + (enc ? '?text=' + enc : '');
+    if (wa) wa.href = 'https://wa.me/' + WA_RAW + (enc ? '?text=' + enc : '');
+    fillPhones(ov);
+    if (!ov.classList.contains('open')) { ov.classList.add('open'); lockOwn(); }
+  };
+  window.closeCommMenu = function(){
+    var ov = document.getElementById('commSheetOv');
+    if (ov && ov.classList.contains('open')) { ov.classList.remove('open'); unlockOwn(); }
+  };
+  document.getElementById('commSheetOv').addEventListener('click', function(e){ if (e.target === this) closeCommMenu(); });
+  window._commLead = function(){
+    var o = _comm; closeCommMenu();
+    if (typeof o.onLead === 'function') return o.onLead();
+    hqOpen({title: o.leadTitle || o.car || 'Оставить заявку', car: o.car || '', message: o.leadMsg || o.text || '', sub: o.leadSub});
+  };
+
+  // ── Карточка автомобиля ──
+  function carTitle(kind){
+    if (kind === 'bu' && typeof _modalCar !== 'undefined' && _modalCar) return [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
+    if (kind === 'new' && window._ncmCar) { var nc = window._ncmCar; return [nc.brand, nc.model, nc.complect].filter(Boolean).join(' '); }
+    return '';
+  }
+  function carLink(kind){
+    if (kind === 'bu' && typeof _modalCar !== 'undefined' && _modalCar) return 'https://airatauto.ru/?car=' + encodeURIComponent(_modalCar.id);
+    if (kind === 'new' && window._ncmCar) return window._ncmCar.autohome_url || '';
+    return '';
+  }
+  function carPrice(kind){
+    var el = document.getElementById(kind === 'bu' ? 'mPtVal' : 'ncmPtVal');
+    var t = el ? (el.textContent || '').trim() : '';
+    return t && t !== '-' ? 'Цена на сайте: от ' + t : '';
+  }
+  window.openCarLead = function(kind){
+    var t = carTitle(kind);
+    hqOpen({title: t || 'Оставить заявку', car: t, link: carLink(kind), message: [kind === 'new' ? 'Новый автомобиль' : 'Авто с пробегом', carPrice(kind)].filter(Boolean).join('. ')});
+  };
+  window.openCarComm = function(kind){
+    var t = carTitle(kind);
+    openCommMenu({
+      title: t ? 'Написать по ' + t : 'Связаться с Айратом',
+      sub: 'Выберите удобный способ связи',
+      text: t ? ('Здравствуйте! Интересует ' + (kind === 'new' ? 'новый автомобиль: ' : 'автомобиль: ') + t + '. Подскажите цену под ключ.' + (kind === 'bu' && carLink(kind) ? '\n' + carLink(kind) : '')) : '',
+      onLead: function(){ openCarLead(kind); }
+    });
+  };
+  window._goCalc = function(kind){ openCarLead(kind === 'm' ? 'bu' : 'new'); try { _airatEvent('calc'); } catch(e){} };
+
+  // Escape: закрываем только верхнее окно
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    var hq = document.getElementById('hqOv'), cm = document.getElementById('commSheetOv');
+    if (hq && hq.classList.contains('open')) { hqClose(); e.stopImmediatePropagation(); return; }
+    if (cm && cm.classList.contains('open')) { closeCommMenu(); e.stopImmediatePropagation(); return; }
+  }, true);
+
+  // ── Нижняя полоса на телефоне прячется, пока открыто любое окно ──
+  function syncOv(){
+    var any = !!document.querySelector('.ov.open, .fav-panel.open, .hq-ov.open, .comm-ov.open, .mob-menu.open, .qz-ov.open, #lightbox[style*="flex"]');
+    document.body.classList.toggle('ov-any', any);
+  }
+  try {
+    var mo = new MutationObserver(syncOv);
+    document.querySelectorAll('.ov, .fav-panel, .hq-ov, .comm-ov, .mob-menu, .qz-ov, #lightbox').forEach(function(el){ mo.observe(el, {attributes: true, attributeFilter: ['class', 'style']}); });
+  } catch(e){}
+  syncOv();
+
+  // Регистрация из избранного: обычная форма вместо окна браузера
+  window.openRegForm = function(){
+    _loadFavs();
+    var list = _favs.map(function(f){ return f.brand + ' ' + f.model + (f.year ? ' ' + f.year : ''); }).join(', ');
+    closeFavPanel();
+    hqOpen({title: 'Сохранить избранное', eyebrow: 'Избранное', sub: 'Оставьте номер: Айрат сохранит ваш список (' + _favs.length + ' авто) и пришлёт похожие предложения.', message: 'Избранное: ' + list, noComment: true});
+  };
+})();
+
+// ── Избранное и сравнение: кнопки на всех карточках (б/у и новые) ──
+function _syncCarBtns(){
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    var m = (b.getAttribute('onclick') || '').match(/toggleFav\('([^']+)'/);
+    var id = m ? m[1] : (b.id === 'mFavBtn' && _modalCar ? String(_modalCar.id) : (b.id === 'ncmFavBtn' && window._ncmCar ? String(window._ncmCar._ni) : ''));
+    if (!id) return;
+    var on = isFav(id); b.classList.toggle('on', on); b.textContent = on ? '♥' : '♡';
+  });
+  document.querySelectorAll('.cmp-card-btn').forEach(function(b){
+    var m = (b.getAttribute('onclick') || '').match(/toggleCmp\('([^']+)'/);
+    var id = m ? m[1] : (b.id === 'mCmpBtn' && _modalCar ? String(_modalCar.id) : (b.id === 'ncmCmpBtn' && window._ncmCar ? String(window._ncmCar._ni) : ''));
+    if (!id) return;
+    b.classList.toggle('on', isInCmp(id));
+  });
 }
-function closeCommMenu() {
-  var ov = document.getElementById('commSheetOv');
-  if (ov) ov.classList.remove('open');
+(function(){
+  try { var s = JSON.parse(localStorage.getItem('airat_cmp') || '[]'); if (Array.isArray(s)) _directCmp = s.slice(0, 3); } catch(e){}
+  var _origToggleCmp = toggleCmp;
+  window.toggleCmp = toggleCmp = function(id, type, carObj){
+    _origToggleCmp(id, type, carObj);
+    try { localStorage.setItem('airat_cmp', JSON.stringify(_directCmp)); } catch(e){}
+    _syncCarBtns();
+  };
+  var _origToggleFav = toggleFav;
+  window.toggleFav = toggleFav = function(id, type){ _origToggleFav(id, type); _syncCarBtns(); };
+  _updateCmpFloat();
+  setTimeout(_syncCarBtns, 0);
+})();
+function qprComm(){
+  var R = document.getElementById('qpRes') || {dataset: {}};
+  var b = R.dataset.b || '', m = +R.dataset.m || 0;
+  var bud = m ? ' до ' + new Intl.NumberFormat('ru-RU').format(m) + ' ₽' : '';
+  openCommMenu({title: 'Подобрать ' + (b || 'машину'), text: 'Здравствуйте! Хочу ' + (b || 'машину') + bud + '. Подберите варианты, пожалуйста.', leadTitle: 'Подбор: ' + (b || 'любая марка')});
 }
+function removeFromCompare(id){
+  _directCmp = _directCmp.filter(function(c){ return String(c.id) !== String(id); });
+  try { localStorage.setItem('airat_cmp', JSON.stringify(_directCmp)); } catch(e){}
+  _updateCmpFloat(); _syncCarBtns();
+  if (!_directCmp.length) closeCmp(); else openDirectCompare(true);
+}
+function clearDirectCmp(){
+  _directCmp = [];
+  try { localStorage.removeItem('airat_cmp'); } catch(e){}
+  _updateCmpFloat(); _syncCarBtns();
+  var o = document.getElementById('ovCmp'); if (o && o.classList.contains('open')) closeCmp();
+}
+</script>
+
+<script>
 function openTCCalcComm() {
   var priceIn = document.getElementById('tcPrice').value || '';
   var cur = (document.getElementById('tcCur') || {}).value || 'CNY';
@@ -5364,310 +5581,20 @@ function openTCCalcComm() {
   var ageTxt = ageSel ? ageSel.options[ageSel.selectedIndex].text : '';
   var totalEl = document.querySelector('#tcResultInner .tc-total-val');
   var totalTxt = totalEl ? totalEl.textContent : '';
-  var msg = 'Здравствуйте! Сделал расчёт в таможенном калькуляторе на сайте:
-' +
+  var msg = 'Здравствуйте! Сделал расчёт в таможенном калькуляторе на сайте:\n' +
             'Цена: ' + priceIn + ' ' + cur + ', объём ' + cc + ' см³, ' + hp + ' л.с., возраст: ' + ageTxt +
-            (totalTxt ? '
-Таможня с утильсбором: ' + totalTxt : '') +
-            '
-Подскажите, пожалуйста, итоговую стоимость под ключ.';
+            (totalTxt ? '\nТаможня с утильсбором: ' + totalTxt : '') +
+            '\nПодскажите, пожалуйста, итоговую стоимость под ключ.';
   openCommMenu({
     title: 'Уточнить у менеджера',
     sub: 'Передадим параметры вашего расчёта',
     text: msg,
-    car: 'Расчёт таможни (' + priceIn + ' ' + cur + ', ' + cc + ' см³)'
+    car: 'Расчёт таможни (' + priceIn + ' ' + cur + ', ' + cc + ' см³)', leadTitle: 'Уточнить расчёт у менеджера', leadMsg: msg
   });
 }
 
 </script>
 
-
-
-
-<script>
-function openCarLead(kind) {
-  var title = '';
-  if (kind === 'bu' && typeof _modalCar !== 'undefined' && _modalCar) {
-    title = [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
-  } else if (kind === 'new' && window._ncmCar) {
-    var nc = window._ncmCar;
-    title = [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
-  }
-  if (typeof hqOpen === 'function') hqOpen(title);
-}
-
-function openCarComm(kind) {
-  var title = '', msg = '';
-  if (kind === 'bu' && typeof _modalCar !== 'undefined' && _modalCar) {
-    title = [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
-    msg = 'Здравствуйте! Интересует автомобиль: ' + title + '. Подскажите актуальную цену под ключ.';
-  } else if (kind === 'new' && window._ncmCar) {
-    var nc = window._ncmCar;
-    title = [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
-    msg = 'Здравствуйте! Интересует новый автомобиль: ' + title + '. Рассчитайте, пожалуйста, под ключ.';
-  }
-  if (typeof openCommMenu === 'function') {
-    openCommMenu({
-      title: title || 'Связаться с Айратом',
-      sub: 'Выберите удобный способ связи по этому авто',
-      text: msg,
-      car: title,
-      onLead: function() { openCarLead(kind); }
-    });
-  }
-}
-
-function removeFromCompare(id) {
-  if (typeof _directCmp === 'undefined') return;
-  _directCmp = _directCmp.filter(function(c) { return String(c.id) !== String(id); });
-  document.querySelectorAll('.cmp-card-btn').forEach(function(btn) {
-    var card = btn.closest('[data-idx],[data-nci]');
-    if (!card) return;
-    var favBtn = card.querySelector('.fav-btn');
-    if (!favBtn) return;
-    var m = (favBtn.getAttribute('onclick') || '').match(/toggleFav\('([^']+)'/);
-    if (m && m[1] === String(id)) btn.classList.remove('on');
-  });
-  if (typeof _updateCmpFloat === 'function') _updateCmpFloat();
-  if (_directCmp.length < 2) {
-    if (typeof closeCmp === 'function') closeCmp();
-  } else if (typeof openDirectCompare === 'function') {
-    openDirectCompare();
-  }
-}
-
-document.addEventListener('click', function(e) {
-  var b = e.target.closest('.fav-btn, .cmp-card-btn');
-  if (b) {
-    b.classList.remove('pop-anim');
-    void b.offsetWidth;
-    b.classList.add('pop-anim');
-  }
-}, true);
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-<style id="fix-zindex-ux">
-#commSheetOv { z-index: 99990 !important; }
-#hqOv { z-index: 99995 !important; }
-.nav-comm-btn { position: relative; z-index: 50; cursor: pointer; pointer-events: auto; }
-.cmp-rm-single { margin-top: 12px; padding: 8px 14px; border-radius: 8px; background: rgba(214,31,44,.16); border: 1px solid rgba(214,31,44,.45); color: #fff; font-size: 13px; cursor: pointer; }
-</style>
-<script id="fix-hq-keep-car">
-(function() {
-  var origHqClose = window.hqClose;
-  window.hqClose = function() {
-    var hq = document.getElementById('hqOv');
-    if (hq) hq.classList.remove('open');
-    if (typeof origHqClose === 'function') {
-      try { origHqClose(); } catch(e) {}
-    }
-    if (hq) hq.classList.remove('open');
-    var carModal = document.querySelector('.ov.open, #carModal.open, #ncmOv.open');
-    if (carModal && typeof scrollLock === 'function') {
-      scrollLock();
-    }
-  };
-
-  document.addEventListener('click', function(e) {
-    var commBtn = e.target.closest('.nav-comm-btn');
-    if (commBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (typeof openCommMenu === 'function') {
-        openCommMenu({ title: 'Связаться с Айратом', sub: 'Выберите удобный способ связи' });
-      } else {
-        var ov = document.getElementById('commSheetOv');
-        if (ov) ov.classList.add('open');
-      }
-      return;
-    }
-    var rmOne = e.target.closest('.cmp-rm-single');
-    if (rmOne) {
-      e.preventDefault();
-      var carId = rmOne.getAttribute('data-id');
-      if (Array.isArray(window._directCmp)) {
-        window._directCmp = window._directCmp.filter(function(x) { return String(x.id) !== String(carId); });
-      }
-      if (typeof _cmpIds !== 'undefined' && Array.isArray(_cmpIds)) {
-        var idx = _cmpIds.indexOf(String(carId));
-        if (idx !== -1) _cmpIds.splice(idx, 1);
-      }
-      document.querySelectorAll('.cmp-card-btn.on').forEach(function(btn) {
-        var card = btn.closest('[data-idx],[data-nci]');
-        var fav = card && card.querySelector('.fav-btn');
-        if (fav && (fav.getAttribute('onclick') || '').indexOf(String(carId)) !== -1) {
-          btn.classList.remove('on');
-        }
-      });
-      if (typeof _updateCmpFloat === 'function') _updateCmpFloat();
-      if (typeof closeCmp === 'function') closeCmp();
-    }
-  }, true);
-})();
-</script>
-
-
-<script id="fix-comm-items">
-(function() {
-  function getPhoneRaw() {
-    try {
-      if (typeof _PC !== 'undefined' && _PC) return atob(_PC).replace(/\D/g, '');
-      if (typeof _PW !== 'undefined' && _PW) return atob(_PW).replace(/\D/g, '');
-    } catch(e) {}
-    return '79510500446';
-  }
-  function getWaRaw() {
-    try {
-      if (typeof _PW !== 'undefined' && _PW) return atob(_PW).replace(/\D/g, '');
-    } catch(e) {}
-    return '79510500446';
-  }
-  function syncCommLinks() {
-    var telNum = getPhoneRaw();
-    var waNum = getWaRaw();
-    document.querySelectorAll('[data-phtel], #commCallBtn').forEach(function(a) {
-      a.setAttribute('href', 'tel:+' + telNum);
-    });
-    document.querySelectorAll('[data-phwa], #commWaBtn').forEach(function(a) {
-      a.setAttribute('href', 'https://wa.me/' + waNum);
-      a.setAttribute('target', '_blank');
-      a.setAttribute('rel', 'noopener');
-    });
-  }
-  syncCommLinks();
-  document.addEventListener('DOMContentLoaded', syncCommLinks);
-
-  document.addEventListener('click', function(e) {
-    syncCommLinks();
-    var leadBtn = e.target.closest('#commLeadBtn');
-    if (leadBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      var carTitle = (window._commCtx && window._commCtx.car) || '';
-      if (typeof closeCommMenu === 'function') closeCommMenu();
-      if (typeof hqOpen === 'function') hqOpen(carTitle);
-      return;
-    }
-    var callLink = e.target.closest('#commCallBtn, [data-phtel]');
-    if (callLink && callLink.closest('#commSheetOv')) {
-      var telHref = 'tel:+' + getPhoneRaw();
-      callLink.setAttribute('href', telHref);
-      if (typeof closeCommMenu === 'function') setTimeout(closeCommMenu, 150);
-      return;
-    }
-    var waLink = e.target.closest('#commWaBtn, [data-phwa], a[href*="wa.me"], a[href*="whatsapp"]');
-    if (waLink) {
-      e.preventDefault();
-      e.stopPropagation();
-      var waHref = 'https://wa.me/' + getWaRaw();
-      if (typeof closeCommMenu === 'function') closeCommMenu();
-      window.open(waHref, '_blank', 'noopener');
-      return;
-    }
-  }, true);
-})();
-</script>
-
-
-<script id="fix-comm-close">
-(function() {
-  function forceCloseComm() {
-    var ov = document.getElementById('commSheetOv');
-    if (ov) {
-      ov.classList.remove('open');
-      ov.style.display = 'none';
-      setTimeout(function() { ov.style.display = ''; }, 50);
-    }
-    if (typeof closeCommMenu === 'function') {
-      try { closeCommMenu(); } catch(e) {}
-    }
-    if (typeof scrollUnlock === 'function') {
-      try { scrollUnlock(); } catch(e) {}
-    }
-  }
-
-  document.addEventListener('click', function(e) {
-    var closeBtn = e.target.closest('#commSheetOv .comm-close, .comm-close');
-    if (closeBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      forceCloseComm();
-    }
-  }, true);
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      var ov = document.getElementById('commSheetOv');
-      if (ov && ov.classList.contains('open')) {
-        forceCloseComm();
-      }
-    }
-  });
-})();
-</script>
-
-
-<script id="fix-car-comm-menu">
-(function() {
-  function getActiveCarTitle() {
-    try {
-      if (typeof _modalCar !== 'undefined' && _modalCar) {
-        return [_modalCar.brand, _modalCar.model, _modalCar.year ? _modalCar.year + ' г.' : ''].filter(Boolean).join(' ');
-      }
-      if (window._ncmCar) {
-        var nc = window._ncmCar;
-        return [nc.brand, nc.model, nc.complect].filter(Boolean).join(' ');
-      }
-    } catch(e) {}
-    var h = document.querySelector('.m-title, .ncm-title, #mTitle');
-    return h ? (h.textContent || '').trim() : '';
-  }
-
-  function showCommSheet(carTitle) {
-    var ov = document.getElementById('commSheetOv');
-    if (!ov) return;
-    window._commCtx = { car: carTitle || '' };
-    var titleEl = document.getElementById('commTitle');
-    var subEl = document.getElementById('commSub');
-    if (titleEl) titleEl.textContent = carTitle ? ('Связаться по ' + carTitle) : 'Связаться с Айратом';
-    if (subEl) subEl.textContent = carTitle ? 'Выберите удобный способ связи по этому авто' : 'Выберите удобный способ связи';
-    ov.style.display = 'flex';
-    ov.style.zIndex = '99996';
-    requestAnimationFrame(function() {
-      ov.classList.add('open');
-    });
-  }
-
-  var origOpenCarComm = window.openCarComm;
-  window.openCarComm = function(kind) {
-    var title = getActiveCarTitle();
-    if (typeof origOpenCarComm === 'function') {
-      try { origOpenCarComm.apply(this, arguments); } catch(e) {}
-    }
-    showCommSheet(title);
-  };
-
-  document.addEventListener('click', function(e) {
-    var commBtn = e.target.closest('.ms-comm, [onclick*="openCarComm"]');
-    if (commBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      showCommSheet(getActiveCarTitle());
-    }
-  }, true);
-})();
-</script>
 
 </body>
 </html>
