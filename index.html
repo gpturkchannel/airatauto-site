@@ -2223,7 +2223,7 @@ const allCars    = [{"id": "60262662", "brand": "Volkswagen", "model": "Polo", "
 window._carsExtraReady = false;
 function _loadCarsExtra() {
   if (window._cxp) return window._cxp;
-  window._cxp = fetch('/cars_extra.json?v=1796283712').then(function(r) { return r.json(); }).then(function(m) {
+  window._cxp = fetch('/cars_extra.json?v=1796284070').then(function(r) { return r.json(); }).then(function(m) {
     allCars.forEach(function(c) { var e = m[String(c.id)]; if (e) { if (e[0] && e[0].length) c.photos = e[0]; c.specs = e[1] || []; } });
     window._carsExtraReady = true;
   }).catch(function() { window._carsExtraReady = true; });
@@ -3084,29 +3084,40 @@ function openModal(c) {
       `<div class="m-qs"><div class="m-qs-icon">${q.icon}</div><div class="m-qs-val">${q.val}</div><div class="m-qs-lbl">${q.lbl}</div></div>`
     ).join('');
   })();
-  const rows = c.specs && c.specs.length ? c.specs : [];
-  const extraRows = [];
-  if (c.km) extraRows.push(['Пробег', fmtKm(c.km)]);
-  if (c.box) extraRows.push(['Коробка', c.box]);
-  if (c.vol) extraRows.push(['Объём', c.vol]);
-  if (c.drive) extraRows.push(['Привод', c.drive]);
-  if (c.fuel) extraRows.push(['Топливо', c.fuel]);
-  if (c.owners) extraRows.push(['Владельцев', c.owners]);
-  if (c.trim) extraRows.push(['Комплектация', c.trim]);
-  if (c.accident) extraRows.push(['Аварии', c.accident === 'no' ? 'Нет' : c.accident === 'yes' ? 'Были' : c.accident]);
-  if (c.inspected) extraRows.push(['Осмотр', 'Проведён']);
-  const allRows = [...extraRows, ...rows];
+  // 03.12: единая таблица характеристик без повторов
+  const _ym = c.car_ym ? String(c.car_ym) : '';
+  const base = [];
+  if (c.year) base.push(['Год выпуска', c.year]);
+  if (_ym.length === 6) base.push(['Регистрация', _ym.slice(4) + '.' + _ym.slice(0, 4)]);
+  if (c.km) base.push(['Пробег', fmtKm(c.km)]);
+  const _eng = [c.engine_cc ? (c.engine_cc / 1000).toFixed(1) + ' л' : '', c.hp ? c.hp + ' л.с.' : ''].filter(Boolean).join(' · ');
+  if (_eng) base.push(['Двигатель', _eng]);
+  if (c.box) base.push(['Коробка', c.box]);
+  if (c.drive) base.push(['Привод', c.drive]);
+  if (c.fuel) base.push(['Топливо', c.fuel]);
+  if (c.col) base.push(['Цвет', c.col]);
+  if (c.owners) base.push(['Владельцев', c.owners]);
+  if (c.accident) base.push(['ДТП', c.accident === 'no' ? 'Нет' : c.accident === 'yes' ? 'Были' : c.accident]);
+  if (c.trim && !/[一-鿿]/.test(c.trim)) base.push(['Комплектация', c.trim]);
+  const _skip = /дата регистрации|пробег|коробка|объём двигателя|двигатель|привод|тип топлива|топливо|цвет|владельц/i;
+  const extra = (c.specs || []).filter(r => r && r[0] && !_skip.test(r[0]));
+  const allRows = [...base, ...extra];
   document.getElementById('mPane0').innerHTML = allRows.map(([l,v]) =>
     `<div class="m-row"><span class="ml">${l}</span><span class="mv">${v}</span></div>`
   ).join('') || '<div style="color:var(--t3);font-size:13px;padding:12px 0">Нет данных</div>';
-  document.getElementById('mPane1').innerHTML = c.equip && c.equip.length
+  const _ttl = [c.brand, c.model, c.year].filter(Boolean).join(' ');
+  document.getElementById('mPane1').innerHTML = (c.equip && c.equip.length
     ? c.equip.map(e => `<div class="eq-item"><div class="eq-dot"></div>${e}</div>`).join('')
-    : `<div style="padding:16px 0">
-        <div style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:14px">
-          Полный список комплектации уточните у менеджера, он подберёт именно ту конфигурацию, которая вам нужна.
-        </div>
-        <div style="font-size:12px;color:var(--t3)">Как правило, китайские авто этого класса включают: климат-контроль, камеру заднего вида, мультируль, подогрев сидений, парктроники, Apple CarPlay / Android Auto.</div>
-      </div>`;
+    : `<div class="eqx">
+        ${c.trim && !/[一-鿿]/.test(c.trim) ? `<div class="eqx-t">Комплектация: <b>${c.trim}</b></div>` : ''}
+        <div class="eqx-s">Точный список опций этой машины пришлём по VIN бесплатно, вместе с фото и видео осмотра.</div>
+        <div class="eqx-h">Перед покупкой проверяем</div>
+        <div class="eq-item"><div class="eq-dot"></div>Историю по VIN: ДТП, ремонты, реальный пробег</div>
+        <div class="eq-item"><div class="eq-dot"></div>Комплектацию и опции на месте</div>
+        <div class="eq-item"><div class="eq-dot"></div>Кузов, салон и техническое состояние</div>
+        <div class="eq-item"><div class="eq-dot"></div>Документы и юридическую чистоту</div>
+        <button type="button" class="eqx-b" onclick="openCarLead('bu')">Запросить комплектацию по VIN</button>
+      </div>`);
   // Рублёвая цена под ключ
   const _bd = calcBreakdown(c.price_cny, c.year, c.hp || 0, c.engine_cc || 1500, c.price_yuan_card, c.car_ym || 0);
   const _rubTotal = _bd ? _bd.total : 0;
@@ -5414,7 +5425,8 @@ body.ov-any #mCta{transform:translateY(160%)!important;pointer-events:none}
 .nav-comm-btn{background:transparent!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:none!important}
 .nav-comm-btn:hover{border-color:rgba(255,255,255,.45)!important}
 </style>
-<style id="ux1203c">
+<style id="ux1203c">.eqx{padding:6px 0 4px}.eqx-t{font-size:14.5px;color:#fff;margin-bottom:8px}.eqx-s{font-size:13.5px;color:var(--t2);line-height:1.55;margin-bottom:14px}.eqx-h{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:4px 0 6px}.eqx-b{margin-top:14px;width:100%;padding:13px;border-radius:12px;border:1px solid rgba(192,154,80,.5);background:rgba(192,154,80,.1);color:#f0dcb2;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+
 .hcap{z-index:520!important;pointer-events:none!important}.hcap-b{pointer-events:auto!important}
 .ncm-pw{display:inline-block;font-size:13px;color:var(--t2);background:var(--s2);border:1px solid var(--b1);border-radius:8px;padding:5px 10px;margin-top:2px}
 .trim-list{margin:14px 0 4px}
