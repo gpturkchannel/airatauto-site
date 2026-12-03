@@ -1434,26 +1434,48 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
   </div>
 </div>
 
-<!-- HERO (03.12 v3: минималистичный первый экран) -->
-<section id="hero" class="h2">
+<!-- HERO -->
+<section id="hero">
+  <!-- Cinematic car background -->
   <div class="hero-car-bg-wrap" id="heroBgWrap">
     <img id="heroBgCarA" class="hero-car-bg active ready" src="/hero/carA2.jpg?v=1124" alt="" fetchpriority="high" decoding="async">
     <img id="heroBgCarB" class="hero-car-bg" src="" alt="">
     <div class="hero-car-fade"></div>
   </div>
-  <div class="hero-dots" id="heroDots" style="display:none"></div>
-  <div class="h2-in">
-    <div class="h2-ey">Айрат лично ведёт каждую сделку · с 2004 года</div>
-    <h1 class="h2-h1">Авто из Китая<br>под ключ</h1>
-    <p class="h2-sub">Подберём, проверим и привезём за 3–4 недели. В цене сразу таможня, доставка и оформление.</p>
-    <div class="h2-cta">
-      <button type="button" class="h2-btn" onclick="hqOpen({title:'Рассчитаем стоимость под ключ',sub:'Оставьте номер: Айрат перезвонит, уточнит марку и бюджет и посчитает цену с доставкой.',message:'Расчёт стоимости (первый экран)',btn:'Получить расчёт'})">Рассчитать стоимость</button>
-      <a class="h2-link" href="#catalog" onclick="openCatalog();return false;">Смотреть каталог&nbsp;→</a>
-    </div>
-    <div class="hero-stats h2-stats">
-      <div><div class="hs-n">20+</div><div class="hs-l">лет в автобизнесе</div></div>
-      <div><div class="hs-n">3–4</div><div class="hs-l">недели до России</div></div>
-      <div><div class="hs-n">1652</div><div class="hs-l">авто в каталоге</div></div>
+  <!-- 25.11: предложение недели -->
+  <a class="wk" href="#" onclick="openWeekCar(event)" aria-label="Предложение недели: Volkswagen Tharu XR 2026, 1 800 000 рублей">
+    <img src="/hero/carWcut.webp?v=1203" alt="Volkswagen Tharu XR 2026" width="640" height="329" decoding="async">
+    <span class="wk-b">
+      <span class="wk-e">Предложение недели</span>
+      <span class="wk-t">VW Tharu XR 2026</span>
+      <span class="wk-p">1 800 000 ₽ <s>1 820 000</s></span>
+    </span>
+  </a>
+  <!-- Atmospheric orbs -->
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <!-- Content -->
+  <div class="hero-left">
+    <h1 class="hero-h1 rv2">АВТО<br><span class="dim">ИЗ</span><br>КИТАЯ</h1>
+    <p class="hero-sub rv3">Любые марки из Китая: японские, корейские, немецкие и китайские. Подбираем, проверяем и привозим под ключ по всей России.</p>
+    <div class="hero-dots" id="heroDots"></div>
+    <!-- hero-bottom: кнопки + статистика, единый блок внизу экрана -->
+    <div class="hero-bottom">
+      <div class="hero-btns rv4">
+        <a href="#catalog" onclick="openCatalog()" class="btn-w">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Смотреть каталог
+        </a>
+        <button type="button" class="btn-o" onclick="openCommMenu()">Связаться с Айратом</button>
+      </div>
+      <div class="hero-stats rv">
+        <div><div class="hs-n">20+</div><div class="hs-l">Лет в бизнесе</div></div>
+        <div><div class="hs-n">1652+</div><div class="hs-l">Авто в каталоге</div></div>
+        <div><div class="hs-n">3–4</div><div class="hs-l">Недели до России</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1477,15 +1499,6 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
     <button class="qp2-quiz" onclick="openQuiz()">Не знаете, что выбрать? Подберём за 5 минут&nbsp;→</button>
   </div>
   <div id="qpRes"></div>
-  <a class="wk2" href="#" onclick="openWeekCar(event)" aria-label="Предложение недели: Volkswagen Tharu XR 2026, 1 800 000 рублей">
-    <img src="/hero/carWcut.webp?v=1203" alt="Volkswagen Tharu XR 2026" width="640" height="329" decoding="async" loading="lazy">
-    <span class="wk2-b">
-      <span class="wk2-e">Предложение недели</span>
-      <span class="wk2-t">Volkswagen Tharu XR 2026</span>
-      <span class="wk2-p">1 800 000 ₽ <s>1 820 000</s></span>
-      <span class="wk2-go">Подробнее&nbsp;→</span>
-    </span>
-  </a>
 </section>
 <!-- v9.15: доверие, где нас посмотреть -->
 <section id="trust">
@@ -2210,7 +2223,7 @@ const allCars    = [{"id": "60262662", "brand": "Volkswagen", "model": "Polo", "
 window._carsExtraReady = false;
 function _loadCarsExtra() {
   if (window._cxp) return window._cxp;
-  window._cxp = fetch('/cars_extra.json?v=1796283161').then(function(r) { return r.json(); }).then(function(m) {
+  window._cxp = fetch('/cars_extra.json?v=1796283712').then(function(r) { return r.json(); }).then(function(m) {
     allCars.forEach(function(c) { var e = m[String(c.id)]; if (e) { if (e[0] && e[0].length) c.photos = e[0]; c.specs = e[1] || []; } });
     window._carsExtraReady = true;
   }).catch(function() { window._carsExtraReady = true; });
@@ -5193,7 +5206,7 @@ var r=window.runTCCalc,used=false;if(typeof r==='function')window.runTCCalc=func
 <script>
 (function(){
   var NAMES={'carA1':'Айрат, основатель AIRAT AUTO · с 2004 года','carA2':'Переговоры в автосалоне в Китае','carA3':'Проверяем машину и документы на месте','carA4':'Личные встречи с продавцами в Китае','carA5':'Каждую сделку веду лично'};
-  var MOBPOS={'carA1':'38% 30%','carA2':'80% 40%','carA3':'28% 30%','carA4':'24% 30%','carA5':'45% 30%'}, DESKPOS={'carA1':'48% 28%','carA2':'62% 50%','carA3':'45% 28%','carA4':'50% 28%','carA5':'45% 28%'};
+  var MOBPOS={'carA1':'50% 22%','carA2':'50% 55%','carA3':'50% 22%','carA4':'50% 24%','carA5':'50% 24%'}, DESKPOS={'carA1':'48% 28%','carA2':'62% 50%','carA3':'45% 28%','carA4':'50% 28%','carA5':'45% 28%'};
   var wrap=document.getElementById('heroBgWrap'); if(!wrap) return;
   var cap=document.createElement('div'); cap.className='hcap';
   cap.innerHTML='<div class="hcap-n" id="hcapN"></div><button type="button" class="hcap-b" onclick="document.getElementById(\'about\').scrollIntoView({behavior:\'smooth\'})">Познакомиться с Айратом &rarr;</button>';
