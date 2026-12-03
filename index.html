@@ -1511,8 +1511,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
   <div class="promo-strip"><div class="promo-strip-in" onclick="copyPromo(this.querySelector('.ps-copy'))" style="cursor:pointer">
     <div class="promo-strip-t"><b>Скидка 20 000 ₽ от Айрата</b><span>Промокод <code>AIRAT-20K</code>, назовите при обращении · <u class="ps-copy">скопировать</u></span></div>
   </div>
-  <div class="promo-get-t">Получить скидку удобным способом:</div>
-  <div class="promo-get"><a class="pg-lead" href="#" onclick="hqOpen({title:'Скидка 20 000 ₽',eyebrow:'Промокод AIRAT-20K',sub:'Оставьте номер, Айрат закрепит за вами скидку и перезвонит.',message:'Хочу скидку 20 000 ₽ по промокоду AIRAT-20K',btn:'Получить скидку'});return false">Оставить заявку</a><a class="pg-max" href="https://max.ru/u/f9LHodD0cOIiIVsMUw0oX0-mj10ZuBcNrVq3zBdYepxvsfzKLWRanUJ35dE" target="_blank" rel="noopener">MAX</a><a class="pg-tg" href="#" onclick="return _promoGo('tg')">Telegram</a><a class="pg-wa" href="#" onclick="return _promoGo('wa')">WhatsApp</a></div>
+  <button type="button" class="pg-one" onclick="hqOpen({title:'Скидка 20 000 ₽',eyebrow:'Промокод AIRAT-20K',sub:'Оставьте номер, Айрат закрепит за вами скидку.',message:'Хочу скидку 20 000 ₽ по промокоду AIRAT-20K',btn:'Получить скидку'})">Получить скидку</button>
   </div>
 </section>
 
@@ -4169,7 +4168,7 @@ function openNewCarModal(nc) {
   ).join('');
 
   // Description
-  document.getElementById('ncmDesc').textContent = nc.description || '';
+  document.getElementById('ncmDesc').innerHTML = _fmtDesc(nc.description || '');
 
   // Цена под ключ, сначала из ручной таблицы по комплектации, затем из _NC_PRICE_MAP
   const yuan = nc.price_disp_yuan || nc.price_yuan_card || nc.price_yuan || 0;
@@ -5091,7 +5090,7 @@ var r=window.runTCCalc,used=false;if(typeof r==='function')window.runTCCalc=func
   function inject(root){
     (root||document).querySelectorAll('input[type=tel]').forEach(function(inp){
       if(inp.dataset.msgr)return;inp.dataset.msgr='1';
-      if(inp.closest('.msgr'))return;
+      if(inp.closest('.msgr')||inp.closest('#hqBody'))return;
       var box=inp.parentElement; if(!box||box.querySelector('.msgr'))return;
       var w=make();
       if(box.classList.contains('qpr-f')){box.parentNode.insertBefore(w,box);}
@@ -5135,7 +5134,7 @@ var r=window.runTCCalc,used=false;if(typeof r==='function')window.runTCCalc=func
 .ncm-carousel,.ncm-photo,.ncm-no-photo{height:auto!important;aspect-ratio:4/3;max-height:min(62vh,560px);background:#0b0d12}
 .ncm-car-track img,.ncm-photo{object-fit:contain!important;object-position:center!important;background:#0b0d12}
 @media(max-width:768px){.m-gal{height:calc(75vw + 58px)!important;max-height:430px!important}.m-main{object-fit:contain!important}}
-.wk{position:absolute;z-index:31;left:calc(40% + 28px);bottom:74px;width:300px;display:block;text-decoration:none;color:#fff;transition:transform .35s}
+.wk{position:absolute;z-index:45;left:calc(40% + 28px);bottom:74px;width:300px;display:block;text-decoration:none;color:#fff;transition:transform .35s}
 .wk::before{content:"";position:absolute;left:-30px;right:-30px;top:-24px;bottom:-14px;z-index:-1;background:radial-gradient(ellipse at 50% 42%,rgba(192,154,80,.10),rgba(11,13,18,.55) 48%,rgba(11,13,18,0) 72%);pointer-events:none}
 .wk:hover{transform:translateY(-3px)}
 .wk img{display:block;width:100%;height:auto;filter:brightness(.9) saturate(.92) drop-shadow(0 10px 18px rgba(0,0,0,.45))}
@@ -5315,6 +5314,79 @@ body.ov-any #mCta{transform:translateY(160%)!important;pointer-events:none}
   </div>
 </div>
 
+<style id="ux1203b">
+.wk{z-index:510!important}
+/* 03.12 v2: иконки избранного и сравнения */
+.fav-btn,.cmp-card-btn{width:30px!important;height:30px!important;top:8px!important;font-size:0!important;color:transparent!important;background:rgba(10,11,15,.55)!important;border:1px solid rgba(255,255,255,.16)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:0!important}
+.fav-btn::before,.cmp-card-btn::before{content:"";width:15px;height:15px;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;opacity:.92}
+.fav-btn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");right:8px!important;left:auto!important}
+.fav-btn.on{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");background:rgba(10,11,15,.55)!important;border-color:rgba(255,255,255,.16)!important}
+.fav-btn.on::before{background:#ff3b47;opacity:1}
+.cmp-card-btn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3'/%3E%3C/svg%3E");right:44px!important;left:auto!important}
+.cmp-card-btn.on{background:var(--gold)!important;border-color:var(--gold)!important}
+.cmp-card-btn.on::before{background:#111;opacity:1}
+.new-badge{left:10px!important;right:auto!important}
+.card-img-wrap .card-year{z-index:4}
+/* в открытой карточке: те же значки, аккуратно в шапке */
+#mFavBtn,#ncmFavBtn,#mCmpBtn,#ncmCmpBtn{width:36px!important;height:36px!important;top:12px!important}
+#mFavBtn::before,#ncmFavBtn::before,#mCmpBtn::before,#ncmCmpBtn::before{width:17px;height:17px}
+#mFavBtn,#ncmFavBtn{right:58px!important}
+#mCmpBtn,#ncmCmpBtn{right:100px!important}
+@media(max-width:768px){
+  #mFavBtn,#ncmFavBtn{top:8px!important;right:52px!important;width:34px!important;height:34px!important}
+  #mCmpBtn,#ncmCmpBtn{top:8px!important;right:92px!important;left:auto!important;width:34px!important;height:34px!important}
+  .fav-btn,.cmp-card-btn{width:28px!important;height:28px!important;top:7px!important}
+  .fav-btn{right:7px!important}.cmp-card-btn{right:40px!important}
+  .fav-btn::before,.cmp-card-btn::before{width:14px;height:14px}
+}
+/* короткая форма */
+.hq-box .hq-in{margin:0 0 10px!important}
+.hq-box .hq-t{margin-bottom:4px}
+.hq-box .hq-s{margin-bottom:16px}
+.hq-box .hq-send{margin-top:2px}
+.hq-consent{margin:12px 0 0!important;justify-content:center}
+.hq-consent .consent-txt{font-size:11px}
+/* скидка: одна кнопка */
+.pg-one{display:block;width:100%;max-width:900px;margin:10px auto 0;padding:14px 16px;border:none;border-radius:12px;background:linear-gradient(135deg,#d9b46a,#b8923f);color:#14110a;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(192,154,80,.25)}
+.pg-one:active{transform:scale(.99)}
+#promoStripSec .promo-strip{padding:0 16px}
+/* читаемое описание комплектации */
+.ncm-desc{white-space:normal!important;font-size:14.5px!important;line-height:1.55!important;color:var(--t1)!important}
+.dsc-h{margin:18px 0 6px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.dsc-h:first-child{margin-top:4px}
+.dsc-r{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.dsc-r span{color:var(--t3);flex:0 0 auto;max-width:48%}
+.dsc-r b{color:#fff;font-weight:600;text-align:right}
+.dsc-li{position:relative;padding:5px 0 5px 16px;color:#e8e8ec}
+.dsc-li::before{content:"";position:absolute;left:2px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.dsc-p{padding:5px 0;color:#d6d6dc}
+/* карточка авто на телефоне: кнопки заявки всегда видны внизу экрана */
+@media(max-width:768px){
+  #ov .modal,#ovNewCar .ncm-panel{height:100%!important;max-height:100%!important}
+  #ov .modal .m-info,#ovNewCar .ncm-body{flex:1 1 auto!important;min-height:0!important}
+  #ov .m-gal,#ovNewCar .ncm-carousel,#ovNewCar .ncm-no-photo,.m-modal-header,.m-sticky{flex-shrink:0!important}
+  .m-sticky{position:relative!important;bottom:auto!important}
+}
+</style>
+<script>
+// 03.12 v2: описание комплектации в читаемом виде
+function _fmtDesc(t){
+  var e = function(x){ return String(x).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); };
+  t = String(t || '').replace(/[　-〿㐀-鿿＀-￯]+/g, '').replace(/\(\s*\)/g, '').replace(/[ \t]{2,}/g, ' ');
+  var out = [], lines = t.split(/\n/);
+  lines.forEach(function(l, i){
+    l = l.replace(/^\s*\*+\s*/, '').trim();
+    if (!l) return;
+    if (i === 0 && /Комплектация и характеристики|^\S+.*\d{4}/.test(l) && lines.length > 3) return;
+    var m;
+    if (/^[•\-–]\s*/.test(l)) { out.push('<div class="dsc-li">' + e(l.replace(/^[•\-–]\s*/, '')) + '</div>'); return; }
+    if (/:$/.test(l) && l.length < 60) { out.push('<div class="dsc-h">' + e(l.replace(/:$/, '')) + '</div>'); return; }
+    if ((m = l.match(/^([^:]{2,40}):\s*(.+)$/))) { out.push('<div class="dsc-r"><span>' + e(m[1]) + '</span><b>' + e(m[2].replace(/^\(\s*(.*?)\s*\)$/, '$1')) + '</b></div>'); return; }
+    out.push('<div class="dsc-p">' + e(l) + '</div>');
+  });
+  return out.join('');
+}
+</script>
 <script id="ux1203js">
 (function(){
   var CALL_RAW = atob('Nzk1MTA1MDA0NDY='), CALL_TXT = atob('KzcgKDk1MSkgMDUwLTA0LTQ2'), WA_RAW = atob('NzkyNzI3NjkwMDQ='), WA_TXT = atob('KzcgKDkyNykgMjc2LTkwLTA0');
@@ -5393,23 +5465,21 @@ body.ov-any #mCta{transform:translateY(160%)!important;pointer-events:none}
   var _hq = {};
   function hqForm(){
     var esc = function(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-    return '<div class="hq-ey">' + esc(_hq.eyebrow || 'Заявка') + '</div>' +
+    return (_hq.eyebrow ? '<div class="hq-ey">' + esc(_hq.eyebrow) + '</div>' : '') +
       '<div class="hq-t" id="hqCar">' + esc(_hq.title || 'Оставить заявку') + '</div>' +
-      '<div class="hq-s">' + esc(_hq.sub || 'Оставьте номер, Айрат перезвонит, ответит на вопросы и посчитает цену под ключ.') + '</div>' +
-      '<div class="hq-f"><label for="hqPhone">Телефон *</label><input class="finp" type="tel" id="hqPhone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel"></div>' +
-      '<div class="hq-f"><label for="hqName">Как к вам обращаться</label><input class="finp" type="text" id="hqName" placeholder="Имя" autocomplete="name"></div>' +
-      (_hq.noComment ? '' : '<div class="hq-f"><label for="hqMsg">Комментарий</label><textarea class="finp" id="hqMsg" rows="2" placeholder="' + esc(_hq.ph || 'Например: удобное время для звонка, город, бюджет') + '"></textarea></div>') +
-      '<label class="consent-wrap"><input class="consent-cb" type="checkbox" id="hqOk" checked><span class="consent-txt">Согласен на <a href="/policy.html" target="_blank">обработку персональных данных</a> (152-ФЗ)</span></label>' +
+      '<div class="hq-s">' + esc(_hq.sub || 'Оставьте номер, Айрат перезвонит и ответит на вопросы.') + '</div>' +
+      '<input class="finp hq-in" type="tel" id="hqPhone" placeholder="Ваш телефон" autocomplete="tel" inputmode="tel" aria-label="Телефон">' +
+      '<input class="finp hq-in" type="text" id="hqName" placeholder="Имя (необязательно)" autocomplete="name" aria-label="Имя">' +
       '<button type="button" class="hq-send" id="hqSendBtn" onclick="hqSend(this)">' + esc(_hq.btn || 'Отправить заявку') + '</button>' +
-      '<div class="hq-or">или позвоните сами: ' + _callLinkHtml() + '</div>';
+      '<label class="consent-wrap hq-consent"><input class="consent-cb" type="checkbox" id="hqOk" checked><span class="consent-txt">Согласен на <a href="/policy.html" target="_blank">обработку персональных данных</a></span></label>';
   }
   // hqOpen(title) или hqOpen({title, sub, car, message, eyebrow, btn, link})
   window.hqOpen = function(o){
     if (typeof o === 'string' || !o) o = {car: o || '', title: o || ''};
     _hq = o; _hq.car = o.car || '';
     if (!o.title) _hq.title = 'Оставить заявку';
-    if (_hq.car && !o.eyebrow) _hq.eyebrow = 'Заявка по автомобилю';
-    if (_hq.car && !o.sub) _hq.sub = 'Перезвоним, проверим наличие и посчитаем точную цену под ключ.';
+    if (_hq.car && !o.eyebrow) _hq.eyebrow = 'Заявка на автомобиль';
+    if (_hq.car && !o.sub) _hq.sub = 'Оставьте номер, перезвоним и посчитаем точную цену под ключ.';
     document.getElementById('hqBody').innerHTML = hqForm();
     var ov = document.getElementById('hqOv');
     if (!ov.classList.contains('open')) { ov.classList.add('open'); lockOwn(); }
@@ -5504,7 +5574,8 @@ body.ov-any #mCta{transform:translateY(160%)!important;pointer-events:none}
 
   // ── Нижняя полоса на телефоне прячется, пока открыто любое окно ──
   function syncOv(){
-    var any = !!document.querySelector('.ov.open, .fav-panel.open, .hq-ov.open, .comm-ov.open, .mob-menu.open, .qz-ov.open, #lightbox[style*="flex"]');
+    var lb = document.getElementById('lightbox');
+    var any = !!document.querySelector('.ov.open, .fav-panel.open, .hq-ov.open, .comm-ov.open, .mob-menu.open, .qz-ov.open') || !!(lb && lb.style.display === 'flex');
     document.body.classList.toggle('ov-any', any);
   }
   try {
