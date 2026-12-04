@@ -299,6 +299,23 @@ html{overflow-x:hidden}
 .gift .btn{margin-top:22px;width:min(100%,340px)}
 .gift .cls{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 14px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
+
+/* 04.12: «Не нашли машину?» и «Статьи» */
+.nf{max-width:1100px;margin:18px auto 0;padding:0 20px}
+.nf-c{background:linear-gradient(160deg,#f6f0e6,#e8d9c3);color:var(--ink);border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 40px rgba(20,12,6,.35)}
+.nf-c h3{font-family:Unbounded,sans-serif;font-size:19px;font-weight:700;margin:0;color:#3a2618}
+.nf-c p{margin:0;color:#5e4c3c;font-size:15px;line-height:1.5}
+.nf-c .btn{width:100%;margin-top:6px;height:52px}
+@media(min-width:900px){.nf-c{flex-direction:row;align-items:center;gap:28px;padding:26px 30px}.nf-c div{flex:1}.nf-c .btn{width:300px;margin:0}}
+.bl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 8px;scrollbar-width:none}.bl::-webkit-scrollbar{display:none}
+.bc{flex:0 0 min(78vw,320px);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(60,40,20,.08);display:flex;flex-direction:column}
+.bc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#e9dcc8}
+.bc div{padding:14px 16px 16px}
+.bc time{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--wood)}
+.bc h4{margin:6px 0 6px;font-family:Manrope,sans-serif;font-weight:800;font-size:16.5px;line-height:1.3;color:#2b1d12}
+.bc p{margin:0;font-size:13.5px;line-height:1.5;color:#6a5a4b}
+.ball{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:800;color:#3a2618;text-decoration:none;font-size:15px}
+@media(min-width:900px){.bl{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}.bc{flex:none}}
 </style>
 </head>
 <body>
@@ -329,6 +346,7 @@ html{overflow-x:hidden}
   <div class="wrap rv-in"><h2>Откуда привозим</h2></div>
   <div class="rail rv-in" id="rail"></div>
   <div class="dots" id="dots"></div>
+  <div class="nf rv-in"><div class="nf-c"><div><h3>Не нашли свою машину?</h3><p>Привезём любую марку и модель под ваш бюджет, даже если её нет в каталоге. Оставьте телефон, Айрат перезвонит и предложит варианты.</p></div><button class="btn wood" data-lead>Подобрать машину</button></div></div>
 </section>
 
 <section class="about show" id="about">
@@ -358,6 +376,9 @@ html{overflow-x:hidden}
       <button class="dt" data-vid="img/vd_white.mp4"><img src="img/p_vd_white.jpg" alt="" loading="lazy"><span class="play s"></span><small>Осмотр машины при выдаче</small></button>
       <button class="dt" data-vid="img/vd_cx5b.mp4"><img src="img/p_vd_cx5b.jpg" alt="" loading="lazy"><span class="play s"></span><small>Mazda CX-5, обзор при выдаче</small></button>
     </div>
+    <h3>Статьи</h3>
+    <div class="bl" id="blog"></div>
+    <a class="ball" href="/stati/">Все статьи <span aria-hidden="true">→</span></a>
     <h3>Мы в соцсетях</h3>
     <div class="soc">
       <a href="https://youtube.com/@ayratlive"><i style="background:#ff0033"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><div><b>YouTube</b><small>Обзоры и эфиры из Китая</small></div></a>
@@ -400,6 +421,7 @@ html{overflow-x:hidden}
     <a href="#" class="sub" data-open="2" style="transition-delay:.19s">Грузия</a>
     <a href="#about" data-go style="transition-delay:.22s">О нас</a>
     <a href="#reviews" data-go style="transition-delay:.25s">Отзывы</a>
+    <a href="/stati/" style="transition-delay:.28s">Статьи</a>
   </nav>
   <div class="foot"><button class="btn wood" data-lead>Оставить заявку</button><a class="ph" href="tel:+79510500446">+7 951 050-04-46</a><div class="socr"><a href="https://t.me/AiratAuto_import" aria-label="Telegram-канал"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 3.5 2.8 10.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5z"/></svg>Telegram-канал</a><a href="https://youtube.com/@ayratlive" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>YouTube</a></div></div>
 </div>
@@ -614,5 +636,14 @@ hero.addEventListener('wheel',e=>{if(scrollY>=6||modal())return;e.preventDefault
 addEventListener('keydown',e=>{if(modal())return;if(scrollY<6&&(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')){e.preventDefault();hideHero()}});
 }
 </script>
+
+<script>/* 04.12: последние статьи из админки; пока статей нет, в демо показываем примеры оформления */
+(function(){var el=document.getElementById('blog');if(!el)return;
+var e=function(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var draw=function(a){el.innerHTML=a.slice(0,3).map(function(x){return '<a class="bc" href="'+e(x.url)+'">'+(x.cover?'<img src="'+e(x.cover)+'" alt="" loading="lazy">':'')+'<div><time>'+e(x.date)+'</time><h4>'+e(x.title)+'</h4><p>'+e(x.excerpt)+'</p></div></a>'}).join('')};
+var demo=[{title:'Сколько стоит привезти машину из Китая в 2026 году',url:'/stati/',cover:'img/tharu1.jpg',excerpt:'Цена в Китае, растаможка, утильсбор и доставка: из чего складывается сумма под ключ.',date:'Пример статьи'},
+{title:'Почему из Грузии возим только полный привод',url:'/stati/',cover:'img/kazbegi.jpg',excerpt:'Какие машины выгодно брать в Грузии и на что смотреть при выборе.',date:'Пример статьи'},
+{title:'Golf или Octavia: что выбрать из Германии',url:'/stati/',cover:'img/golf.jpg',excerpt:'Сравниваем две самые популярные модели по цене, расходу и обслуживанию.',date:'Пример статьи'}];
+fetch('/stati/feed.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(a){draw(a&&a.length?a:demo)}).catch(function(){draw(demo)})})();</script>
 </body>
 </html>
