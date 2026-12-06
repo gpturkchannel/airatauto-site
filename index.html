@@ -1382,6 +1382,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
     <a href="#catalog">Каталог</a>
     <a href="#featured">Новые авто</a>
     <a href="/gruziya/">Авто из Грузии</a>
+    <a href="/evropa/">Авто из Европы</a>
     <a href="#customs-calc">Калькулятор</a>
     <a href="/otzyvy/">Отзывы</a>
     <a href="#about">О компании</a>
@@ -1414,6 +1415,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
   <a href="#catalog"    onclick="closeMobMenu()">Каталог</a>
   <a href="#featured"   onclick="closeMobMenu()">Новые авто</a>
   <a href="/gruziya/"   onclick="closeMobMenu()">Авто из Грузии</a>
+  <a href="/evropa/"   onclick="closeMobMenu()">Авто из Европы</a>
   <a href="#customs-calc" onclick="closeMobMenu()">Калькулятор</a>
   <a href="#reviews"    onclick="closeMobMenu()">Отзывы</a>
   <a href="#about"      onclick="closeMobMenu()">О компании</a>
@@ -2223,7 +2225,7 @@ const allCars    = [{"id": "60262662", "brand": "Volkswagen", "model": "Polo", "
 window._carsExtraReady = false;
 function _loadCarsExtra() {
   if (window._cxp) return window._cxp;
-  window._cxp = fetch('/cars_extra.json?v=1796553716').then(function(r) { return r.json(); }).then(function(m) {
+  window._cxp = fetch('/cars_extra.json?v=1796564058').then(function(r) { return r.json(); }).then(function(m) {
     allCars.forEach(function(c) { var e = m[String(c.id)]; if (e) { if (e[0] && e[0].length) c.photos = e[0]; c.specs = e[1] || []; } });
     window._carsExtraReady = true;
   }).catch(function() { window._carsExtraReady = true; });
