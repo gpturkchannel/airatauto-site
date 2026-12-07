@@ -2225,7 +2225,7 @@ const allCars    = [{"id": "60262662", "brand": "Volkswagen", "model": "Polo", "
 window._carsExtraReady = false;
 function _loadCarsExtra() {
   if (window._cxp) return window._cxp;
-  window._cxp = fetch('/cars_extra.json?v=1796607253').then(function(r) { return r.json(); }).then(function(m) {
+  window._cxp = fetch('/cars_extra.json?v=1796621655').then(function(r) { return r.json(); }).then(function(m) {
     allCars.forEach(function(c) { var e = m[String(c.id)]; if (e) { if (e[0] && e[0].length) c.photos = e[0]; c.specs = e[1] || []; } });
     window._carsExtraReady = true;
   }).catch(function() { window._carsExtraReady = true; });
@@ -3659,7 +3659,7 @@ document.querySelectorAll('.rv,.rv2,.rv3,.rv4').forEach(el => obs.observe(el));
 // ── CUSTOMS BREAKDOWN, курсы (должны быть до render() из-за TDZ)
 let _CNY_RATE = 12.4365;  // ЦБ (обновляется живым курсом)
 let _VTB_RATE = 12.6595;
-const _VTB_TIME = '2026-12-04T23:50:01.076';  // время курса ВТБ на момент сборки, rates.json применяем, только если он свежее  // ВТБ, реальный курс покупки юаней (выше ЦБ)
+const _VTB_TIME = '2026-12-07T06:20:00.243';  // время курса ВТБ на момент сборки, rates.json применяем, только если он свежее  // ВТБ, реальный курс покупки юаней (выше ЦБ)
 let _USD_RUB  = 80.0;  // 19.11: курс доллара ЦБ (обновляется живым курсом)
 let _EUR_RUB  = 88.2826;   // курс евро (обновляется живым курсом)
 const _DELIV_Y  = 15000;   // доставка до Уссурийска, юани
