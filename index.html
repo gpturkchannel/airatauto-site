@@ -1370,7 +1370,7 @@ ym(114365796,"init",{webvisor:true,clickmap:true,accurateTrackBounce:true,trackL
   <div class="rate-sep-line"></div>
   <div class="rate-item" id="rVTBWrap">
     <span class="r-ic r-ic-vtb">ВТБ ¥</span><span class="r-code" style="color:#4d9fff;font-weight:700">ВТБ <span style="opacity:.65;font-weight:500">(CNY)</span></span>
-    <span class="r-val" id="rVTB">12.53 ₽</span>
+    <span class="r-val" id="rVTB">12.43 ₽</span>
   </div>
   <span class="rate-upd" id="rateUpd">ЦБ РФ</span>
 </div>
@@ -2225,7 +2225,7 @@ const allCars    = [{"id": "60262662", "brand": "Volkswagen", "model": "Polo", "
 window._carsExtraReady = false;
 function _loadCarsExtra() {
   if (window._cxp) return window._cxp;
-  window._cxp = fetch('/cars_extra.json?v=1796880846').then(function(r) { return r.json(); }).then(function(m) {
+  window._cxp = fetch('/cars_extra.json?v=1796895255').then(function(r) { return r.json(); }).then(function(m) {
     allCars.forEach(function(c) { var e = m[String(c.id)]; if (e) { if (e[0] && e[0].length) c.photos = e[0]; c.specs = e[1] || []; } });
     window._carsExtraReady = true;
   }).catch(function() { window._carsExtraReady = true; });
@@ -3658,8 +3658,8 @@ document.querySelectorAll('.rv,.rv2,.rv3,.rv4').forEach(el => obs.observe(el));
 
 // ── CUSTOMS BREAKDOWN, курсы (должны быть до render() из-за TDZ)
 let _CNY_RATE = 12.4939;  // ЦБ (обновляется живым курсом)
-let _VTB_RATE = 12.5270;
-const _VTB_TIME = '2026-12-10T04:20:00.167';  // время курса ВТБ на момент сборки, rates.json применяем, только если он свежее  // ВТБ, реальный курс покупки юаней (выше ЦБ)
+let _VTB_RATE = 12.4325;
+const _VTB_TIME = '2026-12-10T09:35:00.204';  // время курса ВТБ на момент сборки, rates.json применяем, только если он свежее  // ВТБ, реальный курс покупки юаней (выше ЦБ)
 let _USD_RUB  = 80.0;  // 19.11: курс доллара ЦБ (обновляется живым курсом)
 let _EUR_RUB  = 88.2826;   // курс евро (обновляется живым курсом)
 const _DELIV_Y  = 15000;   // доставка до Уссурийска, юани
