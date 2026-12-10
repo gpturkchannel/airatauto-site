@@ -2225,7 +2225,7 @@ const allCars    = [{"id": "60262662", "brand": "Volkswagen", "model": "Polo", "
 window._carsExtraReady = false;
 function _loadCarsExtra() {
   if (window._cxp) return window._cxp;
-  window._cxp = fetch('/cars_extra.json?v=1796909657').then(function(r) { return r.json(); }).then(function(m) {
+  window._cxp = fetch('/cars_extra.json?v=1796924044').then(function(r) { return r.json(); }).then(function(m) {
     allCars.forEach(function(c) { var e = m[String(c.id)]; if (e) { if (e[0] && e[0].length) c.photos = e[0]; c.specs = e[1] || []; } });
     window._carsExtraReady = true;
   }).catch(function() { window._carsExtraReady = true; });
