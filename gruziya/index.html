@@ -163,7 +163,7 @@ footer a{color:#D2DDE8}.fl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-botto
 
 <section class="s" id="zayavka" style="padding-top:0"><div class="w"><div class="cta">
 <div><h2>Подберём машину из Грузии</h2><p class="sub" style="margin:0">Оставьте номер. Айрат свяжется с вами, уточнит пожелания и пришлёт варианты с ценой под ключ.</p></div>
-<form class="form" novalidate onsubmit="return gzSend(this)"><input name="n" placeholder="Имя" autocomplete="name"><input name="p" type="tel" placeholder="Телефон *" autocomplete="tel" inputmode="tel"><input name="m" placeholder="Какая машина интересует (необязательно)">
+<form class="form" novalidate onsubmit="return gzSend(this)"><input name="n" placeholder="Имя" autocomplete="name"><input name="p" type="tel" placeholder="Телефон *" autocomplete="tel" inputmode="tel"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input name="m" placeholder="Какая машина интересует (необязательно)">
 <button class="btn" type="submit" style="background:var(--blue);color:#fff">Получить подборку</button>
 <label><input type="checkbox" name="ok" checked style="height:auto"> Согласен на обработку <a href="/policy.html" target="_blank">персональных данных</a></label>
 <div class="gz-msg" id="gzMsg"></div><div class="gz-or">или позвоните: <a href="tel:+79510500446">+7 (951) 050-04-46</a></div></form>
@@ -191,13 +191,13 @@ function gzFmt(v){var d=(v||'').replace(/\D/g,'');if(!d)return'';if(d[0]==='8')d
 document.addEventListener('input',function(e){var t=e.target;if(!t||!t.form||!t.form.classList.contains('form'))return;t.classList.remove('bad');var m=document.getElementById('gzMsg');if(m&&m.classList.contains('err'))m.className='gz-msg';if(t.type==='tel'){var v=gzFmt(t.value);if(v!==t.value)t.value=v}},true);
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.name==='ok'){var m=document.getElementById('gzMsg');if(m&&m.classList.contains('err'))m.className='gz-msg'}},true);
 function gzValid(p){var d=p.replace(/\D/g,'');return(d[0]==='7'||d[0]==='8')?d.length===11:(d.length>=10&&d.length<=15)}
-var gzBusy=false;
+var gzBusy=false,GZ_T0=Date.now();
 function gzSend(f){if(gzBusy)return false;var p=(f.p.value||'').trim();
 if(!gzValid(p)){f.p.classList.add('bad');gzMsg('Введите номер полностью: +7 и ещё 10 цифр');try{f.p.focus()}catch(e){}return false}
 if(!f.ok.checked){gzMsg('Отметьте согласие на обработку персональных данных, без него мы не можем принять заявку.');return false}
 var b=f.querySelector('button');b.disabled=true;b.textContent='Отправляем...';gzBusy=true;
 var ctrl=typeof AbortController!=='undefined'?new AbortController():null,tid=ctrl?setTimeout(function(){ctrl.abort()},25000):null;
-var o={method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({p:'',v:0,name:(f.n.value||'Без имени'),phone:p,car:'Авто из Грузии',message:'Грузия: '+(f.m.value||'подбор'),link:location.href})};if(ctrl)o.signal=ctrl.signal;
+var o={method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({p:'',v:0,name:(f.n.value||'Без имени'),phone:p,car:'Авто из Грузии',message:'Грузия: '+(f.m.value||'подбор'),link:location.href,hp:(f.website?f.website.value:''),ft:Math.round((Date.now()-GZ_T0)/100)/10})};if(ctrl)o.signal=ctrl.signal;
 fetch('https://app.airatauto.ru/api/site_lead',o)
 .then(function(r){if(tid)clearTimeout(tid);if(!r.ok)throw new Error('http');return r.text()}).then(function(t){var d={ok:true};try{if(t)d=JSON.parse(t)}catch(e){}if(d&&d.ok===false)throw new Error('fail');gzBusy=false;f.innerHTML='<h3 style="color:#16202B;font-size:22px">Заявка отправлена</h3><p style="color:#6B7480;margin-top:8px">Айрат свяжется с вами в ближайшее время.</p>';gzGoal('lead_form')})
 .catch(function(err){if(tid)clearTimeout(tid);gzBusy=false;b.disabled=false;b.textContent='Получить подборку';
