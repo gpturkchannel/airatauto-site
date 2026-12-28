@@ -1,7 +1,9 @@
 {
   "vtb_cny": {
-    "offer": 12.492,
-    "vtb_time": "2026-12-28T03:50:00",
+    "offer": 12.3745,
+    "bid": 12.1585,
+    "vtb_time": "2026-12-28T10:50:00",
+    "fetched_at": "2026-12-28T08:00:29Z",
     "source": "vtb-online-500k"
   }
 }
